@@ -50,7 +50,7 @@ public class GateMap {
 
         // starting map
         link(seoul, "east", gate1, "west");
-        link(gate1, "seoul", gate2, "north");
+        link(gate1, "south", gate2, "north");
         link(gate2, "east", rest, "west");
 
         // locked connections (added later)

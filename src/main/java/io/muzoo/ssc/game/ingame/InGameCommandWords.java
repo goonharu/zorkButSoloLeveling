@@ -18,6 +18,7 @@ public class InGameCommandWords {
 
         commands.put(InGameCommandWord.MAP, new MapCommand());
         commands.put(InGameCommandWord.QUIT, new QuitCommand());
+        commands.put(InGameCommandWord.GO, new GoCommand());
     }
 
     /**

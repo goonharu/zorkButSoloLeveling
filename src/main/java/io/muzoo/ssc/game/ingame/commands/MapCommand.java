@@ -2,6 +2,8 @@ package io.muzoo.ssc.game.ingame.commands;
 
 import io.muzoo.ssc.game.PlayManager;
 import io.muzoo.ssc.game.ingame.InGameCommand;
+import io.muzoo.ssc.game.map.Gate;
+import io.muzoo.ssc.utils.GameConstants;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -14,6 +16,15 @@ public class MapCommand extends GameCommand {
     public boolean execute(PlayManager playManager, InGameCommand command) {
         String mapPath = playManager.getCurrentMapPath();
         printMap(mapPath);
+
+        // Print out the current location
+        Gate currentGate = playManager.getCurrentGate();
+        System.out.println(GameConstants.LIGHT_PURPLE +
+               "                   ──────────────────────────────────────────" );
+        System.out.println("                          You are currently at: " + GameConstants.RESET +
+                currentGate.getName());
+        System.out.println(GameConstants.LIGHT_PURPLE +
+               "                   ──────────────────────────────────────────" + GameConstants.RESET);
         return false;
     }
 
@@ -32,7 +43,6 @@ public class MapCommand extends GameCommand {
                 System.out.println(line);
             }
             System.out.println();
-            System.out.println("You are in Seoul.");
         } catch (IOException e) {
             System.out.println("Error reading map file: " + e.getMessage());
         }

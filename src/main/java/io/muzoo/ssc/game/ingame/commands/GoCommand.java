@@ -1,0 +1,42 @@
+package io.muzoo.ssc.game.ingame.commands;
+
+import io.muzoo.ssc.game.PlayManager;
+import io.muzoo.ssc.game.ingame.InGameCommand;
+import io.muzoo.ssc.game.map.Gate;
+import io.muzoo.ssc.game.map.GateMap;
+
+public class GoCommand extends GameCommand {
+
+    @Override
+    public boolean execute(PlayManager playManager, InGameCommand command) {
+        if (!command.hasSecondWord()) {
+            System.out.println("Go Where?");
+            return false;
+        }
+
+        String direction = command.getSecondWord().toLowerCase();
+        GateMap map = playManager.getGateMap();
+        Gate currentGate = playManager.getCurrentGate();
+
+        // Check if the direction exits
+        Gate targetGate = currentGate.getExits(direction);
+        if (targetGate == null) {
+            System.out.println("You can't go that way.");
+            return false;
+        }
+
+        // Check if the path is unlocked
+        if (!map.canAcess(currentGate, direction)) {
+            System.out.println("That path is sealed. Try another time.");
+            return false;
+        }
+
+        // Move the player
+        playManager.setCurrentGate(targetGate);
+
+        System.out.println("\n" + targetGate.getName());
+        System.out.println(targetGate.getDescription());
+        System.out.println(targetGate.getExitString());
+        return false;
+    }
+}
