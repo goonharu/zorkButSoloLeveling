@@ -1,0 +1,32 @@
+package io.muzoo.ssc.utils;
+
+
+public class GameConstants {
+
+    private GameConstants() {}
+
+    // Color Codes
+    public static final String RESET = "\u001B[0m";
+    public static final String LIGHT_PURPLE = "\u001B[95m";   // bright lavender
+    public static final String PURPLE = "\u001B[35m";         // base purple
+    public static final String DARK_PURPLE = "\u001B[38;5;55m"; // deeper violet
+    public static final String BLACK = "\u001B[30m";
+
+    // Symbols
+    public static final String BULLET = " » ";
+    public static final String DIVIDER = "------------------------------------------------------------";
+    public static final String TITLE_GLOW = "✦";
+
+    // Message
+    public static final String WELCOME_MESSAGE = "Welcome, Hunter.";
+    public static final String START_PROMPT = "Type your command to begin your journey...";
+
+    // Commands
+    public static final String[] STARTUP_COMMANDS = {
+        "play {map-name}   - Start a new game using the specified map file",
+        "load {save-name}  - Load a previously saved game",
+        "save {save-name}  - Save the current game state",
+        "help              - Show this command list again",
+        "exit              - Exit the game"
+    };
+}
