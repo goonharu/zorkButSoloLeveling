@@ -1,0 +1,9 @@
+You awaken in the heart of Seoul, once peaceful, now trembling under the surge of mana waves.
+Gates have begun to appear — rifts between worlds, birthing monsters and treasures alike.
+Only Hunters, those chosen by fate, can cross these gates.
+
+Your journey begins here, Hunter.
+The path before you is unknown, but one thing is certain — once you step through the gate,
+there is no turning back.
+
+> Type 'map' to view your known regions, or 'go' to begin your first mission.

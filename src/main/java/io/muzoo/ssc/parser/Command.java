@@ -1,16 +1,16 @@
-package io.muzoo.ssc.command;
+package io.muzoo.ssc.parser;
 
 public class Command {
 
-    private String commandWord;
-    private String secondWord;
+    private final CommandWord commandWord;
+    private final String secondWord;
 
-    public Command(String commandWord, String secondWord) {
+    public Command(CommandWord commandWord, String secondWord) {
         this.commandWord = commandWord;
         this.secondWord = secondWord;
     }
 
-    public String getCommandWord() {
+    public CommandWord getCommandWord() {
         return commandWord;
     }
 
@@ -23,6 +23,6 @@ public class Command {
     }
 
     public boolean isUnknown() {
-        return (commandWord == null);
+        return commandWord == CommandWord.UNKNOWN;
     }
 }

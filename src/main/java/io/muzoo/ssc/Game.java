@@ -1,7 +1,10 @@
 package io.muzoo.ssc;
 
-import io.muzoo.ssc.command.Command;
+import io.muzoo.ssc.parser.Command;
+import io.muzoo.ssc.parser.CommandWord;
+import io.muzoo.ssc.game.PlayManager;
 import io.muzoo.ssc.parser.Parser;
+import io.muzoo.ssc.ui.IntroScreen;
 
 public class Game {
 
@@ -28,22 +31,23 @@ public class Game {
     }
 
     private boolean processCommand(Command command) {
-        String commandWord = command.getCommandWord();
+        CommandWord commandWord = command.getCommandWord();
 
-        if (commandWord == null) {
+        if (commandWord == CommandWord.UNKNOWN) {
             System.out.println("Invalid Option.");
             return false;
         }
+
         switch (commandWord) {
-            case "play":
+            case PLAY:
                 handlePlay(command);
                 break;
 
-            case "help":
+            case HELP:
                 parser.showCommands();
                 break;
 
-            case "exit":
+            case EXIT:
                 System.out.println("Exiting game...");
                 return true;
 
@@ -60,8 +64,8 @@ public class Game {
             return;
         }
 
-        mapName = command.getSecondWord();
-        System.out.println("Selected map: " + mapName);
-        // load the map
+        mapName = command.getSecondWord().trim();
+        PlayManager playManager = new PlayManager(mapName);
+        playManager.start();
     }
 }

@@ -1,7 +1,5 @@
 package io.muzoo.ssc.parser;
 
-import io.muzoo.ssc.command.*;
-
 import java.util.Scanner;
 
 public class Parser {
@@ -31,7 +29,8 @@ public class Parser {
             }
         }
 
-        return new Command(commands.getCommandWord(word1), word2);
+        CommandWord commandWord = commands.getCommandWord(word1);
+        return new Command(commandWord, word2);
     }
 
     public void showCommands() {
