@@ -19,14 +19,14 @@ public class GoCommand extends GameCommand {
         Gate currentGate = playManager.getCurrentGate();
 
         // Check if the direction exits
-        Gate targetGate = currentGate.getExits(direction);
+        Gate targetGate = currentGate.getExit(direction);
         if (targetGate == null) {
             System.out.println("You can't go that way.");
             return false;
         }
 
         // Check if the path is unlocked
-        if (!map.canAcess(currentGate, direction)) {
+        if (!map.canAccess(currentGate, direction)) {
             System.out.println("That path is sealed. Try another time.");
             return false;
         }
@@ -36,7 +36,7 @@ public class GoCommand extends GameCommand {
 
         System.out.println("\n" + targetGate.getName());
         System.out.println(targetGate.getDescription());
-        System.out.println(targetGate.getExitString());
+        System.out.println(map.getVisibleExits(targetGate));
         return false;
     }
 }

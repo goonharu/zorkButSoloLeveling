@@ -7,6 +7,7 @@ public class Gate {
     private final String name;
     private final String description;
     private final Map<String, Gate> exits;
+    private boolean defeated = false;
 
     public Gate(String name, String description) {
         this.name = name;
@@ -14,11 +15,15 @@ public class Gate {
         this.exits = new HashMap<>();
     }
 
-    public void setExist(String direction, Gate neighbor) {
+    public void setExit(String direction, Gate neighbor) {
         exits.put(direction.toLowerCase(), neighbor);
     }
 
-    public Gate getExits(String direction) {
+    public Map<String, Gate> getAllExits() {
+        return exits;
+    }
+
+    public Gate getExit(String direction) {
         return exits.get(direction.toLowerCase());
     }
 
@@ -32,6 +37,14 @@ public class Gate {
             exitList.append(dir).append(" ");
         }
         return exitList.toString().trim();
+    }
+
+    public boolean isDefeated() {
+        return defeated;
+    }
+
+    public void setDefeated(boolean defeated) {
+        this.defeated = defeated;
     }
 
     public String getName() {

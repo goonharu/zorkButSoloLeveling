@@ -4,6 +4,7 @@ import io.muzoo.ssc.game.ingame.*;
 import io.muzoo.ssc.game.ingame.commands.GameCommand;
 import io.muzoo.ssc.game.map.Gate;
 import io.muzoo.ssc.game.map.GateMap;
+import io.muzoo.ssc.game.player.Player;
 import io.muzoo.ssc.utils.GameConstants;
 
 import java.io.BufferedReader;
@@ -18,6 +19,8 @@ public class PlayManager {
     private final InGameCommandWords commandWords;
     private final GateMap gateMap;
     private Gate currentGate;
+    private Player player;
+    private int mapStage = 0;
 
     public PlayManager(String mapName) {
         this.mapName = mapName;
@@ -25,6 +28,7 @@ public class PlayManager {
         this.commandWords = new InGameCommandWords();
         this.gateMap = new GateMap();
         this.currentGate = gateMap.getStartingGate();
+        this.player = new Player("Hunter");
     }
 
     public void start() {
@@ -33,9 +37,7 @@ public class PlayManager {
 
         System.out.println("\n" + GameConstants.LIGHT_PURPLE + "Your mission begins now. Type 'help' or 'map' to begin." + GameConstants.RESET);
 
-        System.out.println("\n You are now at " + currentGate.getName());
-        System.out.println(currentGate.getDescription());
-        System.out.println(currentGate.getExitString());
+        enterGate(currentGate);
 
         // Main in-game loop
         boolean finished = false;
@@ -61,6 +63,17 @@ public class PlayManager {
 
     }
 
+    public void enterGate(Gate gate) {
+        this.currentGate = gate;
+
+        System.out.println("\n" + GameConstants.LIGHT_PURPLE + gate.getName() + GameConstants.RESET);
+        System.out.println(gate.getDescription());
+        System.out.println(gate.getExitString());
+
+        // show possible drops
+        gateMap.printDropsForGate(gate);
+    }
+
     public Gate getCurrentGate() {
         return currentGate;
     }
@@ -71,6 +84,10 @@ public class PlayManager {
 
     public GateMap getGateMap() {
         return gateMap;
+    }
+
+    public Player getPlayer() {
+        return player;
     }
 
     private void printMissionHeader() {
@@ -95,8 +112,25 @@ public class PlayManager {
         }
     }
 
+    public void unlockMapStage(int newStage) {
+        if (newStage > mapStage) {
+            mapStage = newStage;
+            System.out.println(GameConstants.LIGHT_PURPLE +
+                "Your map shimmers... New locations are now revealed!" +
+                GameConstants.RESET);
+        } else {
+            System.out.println("Your map already shows these areas.");
+        }
+    }
+
     public String getCurrentMapPath() {
-        return "/maps/firstMap.txt";
+        switch (mapStage) {
+            case 0: return "/maps/map_stage0.txt";
+            case 1: return "/maps/map_stage1.txt";
+            case 2: return "/maps/map_stage2.txt";
+            case 3: return "/maps/full_map.txt";
+            default: return "/maps/map_stage0.txt";
+        }
     }
 }
 
