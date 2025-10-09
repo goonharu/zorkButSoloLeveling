@@ -13,6 +13,16 @@ public class GameConstants {
     public static final String BLACK = "\u001B[30m";
     public static final String RED = "\u001B[31m";
 
+    // Tier Colors
+    public static final String TIER_COMMON      = "\u001B[37m";  // White / Gray
+    public static final String TIER_UNCOMMON    = "\u001B[32m";  // Green
+    public static final String TIER_RARE        = "\u001B[34m";  // Blue
+    public static final String TIER_SUPER_RARE  = "\u001B[35m";  // Purple (Magenta)
+    public static final String TIER_ULTRA_RARE  = "\u001B[36m";  // Cyan / Aqua
+    public static final String TIER_LEGENDARY   = "\u001B[33m";  // Gold / Yellow
+    public static final String TIER_IMMORTAL    = "\u001B[91m";  // Bright Red (Glowing vibe)
+
+
     // Symbols
     public static final String BULLET = " » ";
     public static final String DIVIDER = "------------------------------------------------------------";

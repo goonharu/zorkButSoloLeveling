@@ -8,6 +8,7 @@ import io.muzoo.ssc.game.map.Gate;
 import io.muzoo.ssc.game.player.Player;
 import io.muzoo.ssc.game.world.WorldItemManager;
 import io.muzoo.ssc.utils.GameConstants;
+import io.muzoo.ssc.utils.TierColorHelper;
 
 public class TakeCommand extends GameCommand {
 
@@ -41,8 +42,9 @@ public class TakeCommand extends GameCommand {
         player.getInventory().addItem(item);
         itemManager.removeItemFromGate(currentGate, item);
 
+        String tierdName = TierColorHelper.formatItemName(item.getName(), item.getTier());
         System.out.printf(GameConstants.LIGHT_PURPLE +
-            "You picked up: %s%n" + GameConstants.RESET, item.getName());
+            "You picked up: %s%n" + GameConstants.RESET, tierdName);
         System.out.println("Description: " + item.getDescription());
 
         if (item instanceof Map) {

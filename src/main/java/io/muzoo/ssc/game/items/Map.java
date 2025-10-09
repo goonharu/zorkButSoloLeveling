@@ -1,6 +1,7 @@
 package io.muzoo.ssc.game.items;
 
 import io.muzoo.ssc.game.PlayManager;
+import io.muzoo.ssc.game.enums.ItemTier;
 import io.muzoo.ssc.game.monster.Monster;
 import io.muzoo.ssc.game.player.Player;
 
@@ -9,7 +10,11 @@ public class Map extends Item {
     private final int stageToUnlock;
 
     public Map(String name, String description, int stageToUnlock) {
-        super(name, description);
+        this(name, description, stageToUnlock, ItemTier.RARE); // if you keep QUEST, else pick a tier you like
+    }
+
+    public Map(String name, String description, int stageToUnlock, ItemTier tier) {
+        super(name, description, tier);
         this.stageToUnlock = stageToUnlock;
     }
 
