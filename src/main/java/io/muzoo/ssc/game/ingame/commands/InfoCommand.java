@@ -7,6 +7,7 @@ import io.muzoo.ssc.game.map.Gate;
 import io.muzoo.ssc.game.player.Inventory;
 import io.muzoo.ssc.game.player.Player;
 import io.muzoo.ssc.utils.GameConstants;
+import io.muzoo.ssc.utils.TierColorHelper;
 
 public class InfoCommand extends GameCommand {
 
@@ -36,7 +37,8 @@ public class InfoCommand extends GameCommand {
             System.out.println("Inventory is empty.");
         } else {
             for (Item item : inventory.getItems()) {
-                System.out.println("- " + item.getName() + ": " + item.getDescription());
+                String tierdName = TierColorHelper.formatItemName(item.getName(), item.getTier());
+                System.out.println("- " + tierdName);
             }
         }
 

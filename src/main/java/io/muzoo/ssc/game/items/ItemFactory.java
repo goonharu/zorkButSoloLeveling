@@ -18,6 +18,15 @@ public class ItemFactory {
                         ItemTier.COMMON
                 );
 
+            case "demonicfiresword":
+                return new Sword(
+                        "Demonic Fire Sword",
+                        "+25 Atk, Fire Element.",
+                        25,
+                        ElementType.FIRE,
+                        ItemTier.RARE
+                );
+
             case "healingpotion":
                 return new HealingPotion(
                         "Healing Potion",
@@ -34,8 +43,11 @@ public class ItemFactory {
                         ItemTier.COMMON
                 );
 
+            case "gold10":
+                return new Gold(10);
+
             default:
-                throw new IllegalArgumentException("Unknow item ID: " + itemId);
+                throw new IllegalArgumentException("Unknown item ID: " + itemId);
         }
     }
 }

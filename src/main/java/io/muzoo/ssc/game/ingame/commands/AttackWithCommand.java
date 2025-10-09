@@ -52,6 +52,10 @@ public class AttackWithCommand extends GameCommand {
         if (boss.isDead()) {
              System.out.println(GameConstants.LIGHT_PURPLE + "You have slain " + boss.getName() + "! The loot is now available." + GameConstants.RESET);
              currentGate.setBossDefeated(true);
+
+             // Show the available loot
+             System.out.println(GameConstants.LIGHT_PURPLE + "Loot dropped:" + GameConstants.RESET);
+             playManager.getGateMap().printDropsForGate(currentGate);
              return false;
         }
 

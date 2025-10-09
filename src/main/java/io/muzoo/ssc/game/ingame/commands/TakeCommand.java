@@ -2,6 +2,7 @@ package io.muzoo.ssc.game.ingame.commands;
 
 import io.muzoo.ssc.game.PlayManager;
 import io.muzoo.ssc.game.ingame.InGameCommand;
+import io.muzoo.ssc.game.items.Gold;
 import io.muzoo.ssc.game.items.Item;
 import io.muzoo.ssc.game.items.Map;
 import io.muzoo.ssc.game.map.Gate;
@@ -35,6 +36,13 @@ public class TakeCommand extends GameCommand {
         Item item = itemManager.findItemInGate(currentGate, itemName);
         if (item == null) {
             System.out.println("No such item here.");
+            return false;
+        }
+
+        // If gold, add to the player's gold and dont add to inventory
+        if (item instanceof Gold) {
+            ((Gold) item).use(playManager.getPlayer(), null);
+            itemManager.removeItemFromGate(currentGate, item);
             return false;
         }
 

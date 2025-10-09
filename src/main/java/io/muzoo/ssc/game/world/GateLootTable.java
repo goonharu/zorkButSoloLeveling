@@ -12,7 +12,7 @@ public class GateLootTable {
     public GateLootTable() {
         lootTable.put("seoul", Arrays.asList("dullblade", "mapv1"));
 
-        lootTable.put("gate 1", Collections.emptyList());
+        lootTable.put("gate 1", Arrays.asList("demonicfiresword", "gold10", "healingpotion"));
         lootTable.put("gate 2", Collections.emptyList());
         lootTable.put("gate 3", Collections.emptyList());
         lootTable.put("rest spot", Collections.emptyList());
