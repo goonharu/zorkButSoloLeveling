@@ -1,5 +1,7 @@
 package io.muzoo.ssc.game.map;
 
+import io.muzoo.ssc.game.monster.Monster;
+
 import java.util.HashMap;
 import java.util.Map;
 
@@ -7,7 +9,11 @@ public class Gate {
     private final String name;
     private final String description;
     private final Map<String, Gate> exits;
-    private boolean defeated = false;
+
+    // boss related field
+    private Monster boss;
+    private boolean bossDefeated = false;
+    private boolean bossAnnounced = false;
 
     public Gate(String name, String description) {
         this.name = name;
@@ -39,12 +45,33 @@ public class Gate {
         return exitList.toString().trim();
     }
 
-    public boolean isDefeated() {
-        return defeated;
+    // Bosses
+    public void setBoss(Monster boss) {
+        this.boss = boss;
     }
 
-    public void setDefeated(boolean defeated) {
-        this.defeated = defeated;
+    public Monster getBoss() {
+        return boss;
+    }
+
+    public boolean hasBoss() {
+        return boss != null && !bossDefeated;
+    }
+
+    public boolean isBossDefeated() {
+        return bossDefeated;
+    }
+
+    public void setBossDefeated(boolean bossDefeated) {
+        this.bossDefeated = bossDefeated;
+    }
+
+    public boolean isBossAnnounced() {
+        return bossAnnounced;
+    }
+
+    public void setBossAnnounced(boolean bossAnnounced) {
+        this.bossAnnounced = bossAnnounced;
     }
 
     public String getName() {

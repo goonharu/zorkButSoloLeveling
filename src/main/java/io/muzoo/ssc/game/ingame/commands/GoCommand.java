@@ -4,6 +4,7 @@ import io.muzoo.ssc.game.PlayManager;
 import io.muzoo.ssc.game.ingame.InGameCommand;
 import io.muzoo.ssc.game.map.Gate;
 import io.muzoo.ssc.game.map.GateMap;
+import io.muzoo.ssc.utils.GameConstants;
 
 public class GoCommand extends GameCommand {
 
@@ -37,6 +38,13 @@ public class GoCommand extends GameCommand {
         System.out.println("\n" + targetGate.getName());
         System.out.println(targetGate.getDescription());
         System.out.println(map.getVisibleExits(targetGate));
+
+        if (targetGate.hasBoss() && !targetGate.isBossDefeated() && !targetGate.isBossAnnounced()) {
+            System.out.println(GameConstants.RED + "⚠ You sense a powerful presence nearby..." + GameConstants.RESET);
+            System.out.println("Something dangerous lurks within this gate.");
+            targetGate.setBossAnnounced(true);
+        }
+
         return false;
     }
 }

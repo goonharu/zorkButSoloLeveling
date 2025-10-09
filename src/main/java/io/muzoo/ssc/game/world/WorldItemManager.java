@@ -25,11 +25,24 @@ public class WorldItemManager {
         return gateItems.getOrDefault(gate, Collections.emptyList());
     }
 
+    private String norm(String s) {
+        return s == null ? "" : s.toLowerCase().replaceAll("[^a-z0-9]+", "");
+    }
+
     public Item findItemInGate(Gate gate, String itemName) {
+        String target = norm(itemName);
         for (Item item : getItemsInGate(gate)) {
-            if (item.getName().equalsIgnoreCase(itemName)) return item;
+            if (norm(item.getName()).equals(target)) return item;
         }
         return null;
+    }
+
+    public boolean canTakeItemsFromGate(Gate gate) {
+        // First Seoul Version is allowed.
+        if (gate.getName().equalsIgnoreCase("seoul")) return true;
+
+        // Other gates require boss defeat
+        return gate.isBossDefeated();
     }
 
     public String getItemListString(Gate gate) {

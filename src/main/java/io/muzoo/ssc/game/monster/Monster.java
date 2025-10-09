@@ -7,11 +7,17 @@ public interface Monster {
 
     String getName();
     int getHp();
-    int getAtk();
+    int getAttack();
     boolean isDead();
 
     ElementType getElementType();
 
     void takeDamage(int damage);
     void attackPlayer(Player player);
+
+    void roar(); // battle intro message
+
+    boolean hasRoared();
+
+    void setHasRoared(boolean hasRoared);
 }

@@ -23,12 +23,21 @@ public class TakeCommand extends GameCommand {
         Player player = playManager.getPlayer();
         WorldItemManager itemManager = playManager.getGateMap().getWorldItemManager();
 
+         // Check if gate allows taking drop or is boss defeated
+        if (!itemManager.canTakeItemsFromGate(currentGate)) {
+            System.out.println(GameConstants.DARK_PURPLE +
+                    "The Boss has not been defeated yet. Defeat it and you will be rewarded." + GameConstants.RESET);
+            return false;
+        }
+
+
         Item item = itemManager.findItemInGate(currentGate, itemName);
         if (item == null) {
             System.out.println("No such item here.");
             return false;
         }
 
+        // Move to inv
         player.getInventory().addItem(item);
         itemManager.removeItemFromGate(currentGate, item);
 

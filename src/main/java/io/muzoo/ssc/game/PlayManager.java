@@ -68,8 +68,7 @@ public class PlayManager {
 
         System.out.println("\n" + GameConstants.LIGHT_PURPLE + gate.getName() + GameConstants.RESET);
         System.out.println(gate.getDescription());
-        System.out.println(gate.getExitString());
-
+        System.out.println(gateMap.getVisibleExits(gate));
         // show possible drops
         gateMap.printDropsForGate(gate);
     }

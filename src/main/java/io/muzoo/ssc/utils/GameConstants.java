@@ -11,6 +11,7 @@ public class GameConstants {
     public static final String PURPLE = "\u001B[35m";         // base purple
     public static final String DARK_PURPLE = "\u001B[38;5;55m"; // deeper violet
     public static final String BLACK = "\u001B[30m";
+    public static final String RED = "\u001B[31m";
 
     // Symbols
     public static final String BULLET = " » ";

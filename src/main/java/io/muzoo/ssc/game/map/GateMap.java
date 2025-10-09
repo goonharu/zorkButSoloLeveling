@@ -2,6 +2,7 @@ package io.muzoo.ssc.game.map;
 
 import io.muzoo.ssc.game.items.Item;
 import io.muzoo.ssc.game.items.ItemFactory;
+import io.muzoo.ssc.game.monster.WerewolvesLord;
 import io.muzoo.ssc.game.world.GateLootTable;
 import io.muzoo.ssc.game.world.WorldItemManager;
 import io.muzoo.ssc.utils.GameConstants;
@@ -49,6 +50,9 @@ public class GateMap {
         gates.put("gate4", gate4);
         gates.put("redgate", redGate);
         gates.put("dungeon", dungeon);
+
+        // Bosses in each Gates
+        gate1.setBoss(new WerewolvesLord());
 
         // starting map
         link(seoul, "east", gate1, "west");

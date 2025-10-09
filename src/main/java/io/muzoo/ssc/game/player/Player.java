@@ -63,6 +63,10 @@ public class Player {
         this.name = name;
     }
 
+    public boolean isDead() {
+        return hp <= 0;
+    }
+
     public void setHp(int hp) {
         this.hp = Math.min(hp, maxHp);
     }

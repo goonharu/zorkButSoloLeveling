@@ -3,7 +3,7 @@ package io.muzoo.ssc.game.ingame;
 public enum InGameCommandWord {
     MAP("map"),
     GO("go"),
-    ATTACK("attack"),
+    ATTACK_WITH("attack with"),
     TAKE("take"),
     USE("use"),
     INFO("info"),
