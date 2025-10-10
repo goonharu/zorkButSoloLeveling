@@ -2,7 +2,9 @@ package io.muzoo.ssc.game.map;
 
 import io.muzoo.ssc.game.items.Item;
 import io.muzoo.ssc.game.items.ItemFactory;
+import io.muzoo.ssc.game.monster.GoblinLord;
 import io.muzoo.ssc.game.monster.WerewolvesLord;
+import io.muzoo.ssc.game.player.Player;
 import io.muzoo.ssc.game.world.GateLootTable;
 import io.muzoo.ssc.game.world.WorldItemManager;
 import io.muzoo.ssc.utils.GameConstants;
@@ -16,6 +18,7 @@ public class GateMap {
     private final Map<String, Gate> gates = new HashMap<>();
     private final WorldItemManager worldItemManager;
     private final GateLootTable lootTable;
+    private final AccessController accessController;
 
     // progression flags
     private boolean gate3Unlocked = false;
@@ -29,6 +32,7 @@ public class GateMap {
     public GateMap() {
         worldItemManager = new WorldItemManager();
         lootTable = new GateLootTable();
+        this.accessController = new AccessController(this);
 
         // All Gates
         seoul = new Gate("Seoul", "The city, filled with gates and awakened hunters.");
@@ -51,8 +55,12 @@ public class GateMap {
         gates.put("redgate", redGate);
         gates.put("dungeon", dungeon);
 
+        // key Mechanics
+        rest.requireItem("Simple Key");
+
         // Bosses in each Gates
         gate1.setBoss(new WerewolvesLord());
+        gate2.setBoss(new GoblinLord());
 
         // starting map
         link(seoul, "east", gate1, "west");
@@ -91,38 +99,18 @@ public class GateMap {
         }
     }
 
-    public boolean canAccess(Gate from, String direction) {
-        Gate target = from.getExit(direction);
-        if (target == null) return false;
-
-        String name = target.getName().toLowerCase();
-
-        if (!gate3Unlocked && (name.contains("gate 3") || name.contains("the door") ||
-                name.contains("gate 4") || name.contains("red gate") || name.contains("dungeon"))) {
-            return false;
-        }
-
-        if (!doorUnlocked && (name.contains("the door") || name.contains("gate 4") ||
-                name.contains("red gate") || name.contains("dungeon"))) {
-            return false;
-        }
-
-        if (!finalAreaUnlocked && (name.contains("gate 4") || name.contains("red gate") ||
-                name.contains("dungeon"))) {
-            return false;
-        }
-
-        return true;
+    public AccessController getAccessController() {
+        return accessController;
     }
 
-    public String getVisibleExits(Gate from) {
+    public String getVisibleExits(Gate from, Player player) {
         if (from == null) return "No visible exits.";
 
         StringBuilder sb = new StringBuilder("Exits: ");
         boolean any = false;
 
         for (String direction : from.getAllExits().keySet()) {
-            if (canAccess(from, direction)) {
+            if (accessController.checkAccessSilent(from, direction, player)) {
                 sb.append(direction).append(" ");
                 any = true;
             }
@@ -158,6 +146,18 @@ public class GateMap {
         if (finalAreaUnlocked) return;
         finalAreaUnlocked = true;
         newAreaAlert();
+    }
+
+    public boolean isGate3Unlocked() {
+        return gate3Unlocked;
+    }
+
+    public boolean isDoorUnlocked() {
+        return doorUnlocked;
+    }
+
+    public boolean isFinalAreaUnlocked() {
+        return finalAreaUnlocked;
     }
 
     public Gate getStartingGate() {

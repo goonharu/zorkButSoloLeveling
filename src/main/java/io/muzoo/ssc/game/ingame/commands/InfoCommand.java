@@ -49,7 +49,7 @@ public class InfoCommand extends GameCommand {
         System.out.println(GameConstants.LIGHT_PURPLE + "─────────────── Current Location ───────────────" + GameConstants.RESET);
         System.out.println("Location   : " + currentGate.getName());
         System.out.println("Description: " + currentGate.getDescription());
-        System.out.println(playManager.getGateMap().getVisibleExits(currentGate));
+        System.out.println(playManager.getGateMap().getVisibleExits(currentGate, player));
         System.out.println(GameConstants.LIGHT_PURPLE + "───────────────────────────────────────────" + GameConstants.RESET);
 
         return false;

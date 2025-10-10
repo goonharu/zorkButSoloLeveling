@@ -33,6 +33,11 @@ public class Inventory {
         return null;
     }
 
+    // To find key
+    public boolean hasItem(String name) {
+        return findItem(name) != null;
+    }
+
     // find Weapon
     public Weapon findWeaponByName(String weaponName) {
         for (Item item : items) {

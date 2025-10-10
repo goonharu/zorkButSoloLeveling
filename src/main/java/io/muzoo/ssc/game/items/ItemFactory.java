@@ -2,6 +2,8 @@ package io.muzoo.ssc.game.items;
 
 import io.muzoo.ssc.game.enums.ElementType;
 import io.muzoo.ssc.game.enums.ItemTier;
+import io.muzoo.ssc.game.items.weapons.Sword;
+import io.muzoo.ssc.game.items.weapons.Wand;
 
 public class ItemFactory {
 
@@ -12,8 +14,8 @@ public class ItemFactory {
             case "dullblade":
                 return new Sword(
                         "Dull Blade",
-                        "A worn blade. + 10 Atk, Neutral Element.",
-                        10,
+                        "A worn-out sword that still cuts true. +10 Physical Neutral Damage.",
+                        10,0,
                         ElementType.NEUTRAL,
                         ItemTier.COMMON
                 );
@@ -21,11 +23,21 @@ public class ItemFactory {
             case "demonicfiresword":
                 return new Sword(
                         "Demonic Fire Sword",
-                        "+25 Atk, Fire Element.",
-                        25,
+                        "A blade engulfed in flames. +25 Physical Fire Damage.",
+                        25, 0,
                         ElementType.FIRE,
                         ItemTier.RARE
                 );
+
+            case "lightningwand":
+                return new Wand(
+                        "Lightning Wand",
+                        "A wand crackling with electric energy. +25 Magic Lightning Damage.",
+                        25,
+                        ElementType.ELECTRIC,
+                        ItemTier.RARE
+                );
+
 
             case "healingpotion":
                 return new HealingPotion(
@@ -42,6 +54,11 @@ public class ItemFactory {
                         1,
                         ItemTier.COMMON
                 );
+
+            case "simple key":
+            case "simplekey":
+                return new SimpleKey();
+
 
             case "gold10":
                 return new Gold(10);

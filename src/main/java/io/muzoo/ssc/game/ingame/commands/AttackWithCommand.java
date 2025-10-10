@@ -42,10 +42,24 @@ public class AttackWithCommand extends GameCommand {
         }
 
         double multiplier = weapon.getElementType().getMultiplierAgainst(boss.getElementType());
-        int totalDamage = (int) (player.getAtk() + weapon.getBaseDamage() * multiplier);
 
-        boss.takeDamage(totalDamage);
-        System.out.printf("You attack with %s and dealt %s damage! (%.1fx elemental bonus)\n", weapon.getName(), totalDamage, multiplier);
+        double physicalDamage = 0;
+        double magicDamage = 0;
+
+        if (weapon.getPhysicalDamage() > 0) {
+            physicalDamage = player.getAtk() + weapon.getPhysicalDamage();
+        }
+
+        if (weapon.getMagicDamage() > 0) {
+            magicDamage = player.getMagicDmg() + weapon.getMagicDamage();
+        }
+
+        // total damage
+        double totalDamage = (physicalDamage + magicDamage) * multiplier;
+        int damageInt = (int) Math.round(totalDamage);
+
+        boss.takeDamage(damageInt);
+        System.out.printf("You attack with %s and dealt %s damage! (%.1fx elemental bonus)\n", weapon.getName(), damageInt, multiplier);
         System.out.printf("Boss HP: %d\n", boss.getHp());
 
         // boss defeated?
@@ -60,7 +74,7 @@ public class AttackWithCommand extends GameCommand {
                     boss.getRewardMagic()
             );
              // Show the available loot
-             System.out.println(GameConstants.LIGHT_PURPLE + "Loot dropped:" + GameConstants.RESET);
+             System.out.println(GameConstants.LIGHT_PURPLE + "Loot dropped." + GameConstants.RESET);
              playManager.getGateMap().printDropsForGate(currentGate);
              return false;
         }

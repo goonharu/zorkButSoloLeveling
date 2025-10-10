@@ -7,22 +7,23 @@ import io.muzoo.ssc.game.player.Player;
 
 public abstract class Weapon extends Item {
 
-    protected int baseDamage;
+    protected int physicalDamage;
+    protected int magicDamage;
     protected ElementType elementType;
 
-    public Weapon(String name, String description, int baseDamage, ElementType elementType) {
-        this(name, description, baseDamage, elementType, ItemTier.COMMON);
-    }
-
-    public Weapon(String name, String description, int baseDamage, ElementType elementType, ItemTier tier) {
+    public Weapon(String name, String description, int physicalDamage, int magicDamage, ElementType elementType, ItemTier tier) {
         super(name, description, tier);
-        this.baseDamage = baseDamage;
+        this.physicalDamage = physicalDamage;
+        this.magicDamage = magicDamage;
         this.elementType = elementType;
     }
 
-    public int getBaseDamage() {
-        return baseDamage;
+
+    public int getPhysicalDamage() {
+        return physicalDamage;
     }
+
+    public int getMagicDamage() { return magicDamage; }
 
     public ElementType getElementType() {
         return elementType;

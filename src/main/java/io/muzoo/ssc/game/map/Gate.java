@@ -10,6 +10,10 @@ public class Gate {
     private final String description;
     private final Map<String, Gate> exits;
 
+    // Key Mechanics
+    private String requiredItemId = null;
+    private boolean isLocked = false;
+
     // boss related field
     private Monster boss;
     private boolean bossDefeated = false;
@@ -80,5 +84,23 @@ public class Gate {
 
     public String getDescription() {
         return description;
+    }
+
+    // key Mechanics
+    public void requireItem(String itemId) {
+        this.requiredItemId = itemId;
+        this.isLocked = true;
+    }
+
+    public boolean isLocked() {
+        return isLocked;
+    }
+
+    public String getRequiredItemId() {
+        return requiredItemId;
+    }
+
+    public void unlock() {
+        this.isLocked = false;
     }
 }

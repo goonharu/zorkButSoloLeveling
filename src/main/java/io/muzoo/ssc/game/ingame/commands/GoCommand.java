@@ -2,8 +2,10 @@ package io.muzoo.ssc.game.ingame.commands;
 
 import io.muzoo.ssc.game.PlayManager;
 import io.muzoo.ssc.game.ingame.InGameCommand;
+import io.muzoo.ssc.game.map.AccessController;
 import io.muzoo.ssc.game.map.Gate;
 import io.muzoo.ssc.game.map.GateMap;
+import io.muzoo.ssc.game.player.Player;
 import io.muzoo.ssc.utils.GameConstants;
 
 public class GoCommand extends GameCommand {
@@ -26,9 +28,15 @@ public class GoCommand extends GameCommand {
             return false;
         }
 
+        Player player = playManager.getPlayer();
+        AccessController access = map.getAccessController();
+        AccessController.AccessResult result = access.checkAccess(currentGate, direction, player);
+
         // Check if the path is unlocked
-        if (!map.canAccess(currentGate, direction)) {
-            System.out.println("That path is sealed. Try another time.");
+        if (!result.allowed()) {
+            if (!result.keyNeeded()) {
+                System.out.println("That path is sealed. Try another time.");
+            }
             return false;
         }
 
@@ -37,7 +45,7 @@ public class GoCommand extends GameCommand {
 
         System.out.println("\n" + targetGate.getName());
         System.out.println(targetGate.getDescription());
-        System.out.println(map.getVisibleExits(targetGate));
+        System.out.println(map.getVisibleExits(targetGate, player));
 
         if (targetGate.hasBoss() && !targetGate.isBossDefeated() && !targetGate.isBossAnnounced()) {
             System.out.println(GameConstants.RED + "⚠ You sense a powerful presence nearby..." + GameConstants.RESET);
