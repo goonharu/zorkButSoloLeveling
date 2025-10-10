@@ -18,9 +18,15 @@ public class Inventory {
         items.remove(item);
     }
 
+    // Case/space-insensitive match (handles "healing potion" / "HealingPotion" / "Healing  Potion")
+    private String norm(String s) {
+        return s == null ? "" : s.toLowerCase().replaceAll("\\s+", "");
+    }
+
     public Item findItem(String name) {
+        String target = norm(name);
         for (Item item: items) {
-            if (item.getName().equalsIgnoreCase(name)) {
+            if (norm(item.getName()).equals(target)) {
                 return item;
             }
         }

@@ -9,7 +9,14 @@ public abstract class AbstractMonster implements Monster {
     protected int hp;
     protected int atk;
     protected ElementType elementType;
+
+    // has Roared?
     private boolean hasRoared = false;
+
+    // Stats drop
+    protected int rewardHp;
+    protected int rewardAtk;
+    protected int rewardMagic;
 
     public AbstractMonster(String name, int hp, int atk, ElementType elementType) {
         this.name = name;
@@ -73,4 +80,16 @@ public abstract class AbstractMonster implements Monster {
     public void roar() {
         System.out.println(name + " roars!");
     }
+
+    // Stats getters
+    @Override
+    public int getRewardHp() { return rewardHp; }
+
+    @Override
+    public int getRewardAtk() { return rewardAtk; }
+
+    @Override
+    public int getRewardMagic() { return rewardMagic; }
+
+
 }

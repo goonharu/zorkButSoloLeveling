@@ -19,8 +19,15 @@ public class HealingPotion extends Item {
 
     @Override
     public void use(Player player, Monster target) {
+       int before = player.getHp();
         player.heal(healAmount);
-        System.out.println("You drink the " + getName() + ". Restored " + healAmount + " HP!");
+        System.out.printf("You used %s and restored %d HP (%d → %d).%n",
+                name, healAmount, before, player.getHp());
+    }
+
+    @Override
+    public boolean isConsumable() {
+        return true;
     }
 
 }

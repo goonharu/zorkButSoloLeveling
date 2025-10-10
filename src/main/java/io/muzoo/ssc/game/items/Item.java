@@ -25,6 +25,8 @@ public abstract class Item {
 
     public abstract void use(Player player, Monster target);
 
+    public boolean isConsumable() { return false; }
+
     public String tierTag() {
         switch (tier) {
             case UNCOMMON: return "[Uncommon]";

@@ -1,5 +1,7 @@
 package io.muzoo.ssc.game.player;
 
+import io.muzoo.ssc.utils.GameConstants;
+
 public class Player {
 
     private String name;
@@ -121,5 +123,30 @@ public class Player {
     public void spendGold(int amount) {
         gold = Math.max(0, gold - amount);
     }
+
+    public void applyBossDefeatBonuses(int hpGain, int atkGain, int magicGain) {
+        int oldMaxHp = maxHp;
+        int oldAtk = atk;
+        int oldMagic = magicDmg;
+
+        maxHp += hpGain;
+        atk += atkGain;
+        magicDmg += magicGain;
+
+        // Cap current HP at new max
+        if (hp > maxHp) hp = maxHp;
+
+        System.out.printf(
+            "%n%sBoss defeated! Stats increased!%s%n" +
+            "  • Max HP: %d → %d%n" +
+            "  • ATK: %d → %d%n" +
+            "  • Magic DMG: %d → %d%n",
+            GameConstants.LIGHT_PURPLE, GameConstants.RESET,
+            oldMaxHp, maxHp,
+            oldAtk, atk,
+            oldMagic, magicDmg
+        );
+}
+
 
 }

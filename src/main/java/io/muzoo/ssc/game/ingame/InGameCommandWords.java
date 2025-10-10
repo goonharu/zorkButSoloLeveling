@@ -22,6 +22,7 @@ public class InGameCommandWords {
         commands.put(InGameCommandWord.INFO, new InfoCommand());
         commands.put(InGameCommandWord.TAKE, new TakeCommand());
         commands.put(InGameCommandWord.ATTACK_WITH, new AttackWithCommand());
+        commands.put(InGameCommandWord.USE, new UseCommand());
     }
 
     /**

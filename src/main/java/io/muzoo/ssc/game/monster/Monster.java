@@ -20,4 +20,8 @@ public interface Monster {
     boolean hasRoared();
 
     void setHasRoared(boolean hasRoared);
+
+    int getRewardHp();
+    int getRewardAtk();
+    int getRewardMagic();
 }
