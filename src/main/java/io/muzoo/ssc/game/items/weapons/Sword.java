@@ -9,4 +9,11 @@ public class Sword extends Weapon {
     public Sword(String name, String description, int physicalDamage, int magicDamage, ElementType elementType, ItemTier tier) {
         super(name, description, physicalDamage, magicDamage, elementType, tier);
     }
+
+    // overload for critical stats
+    public Sword(String name, String description, int physicalDamage, int magicDamage,
+                 ElementType elementType, ItemTier tier,
+                 double critRate, double critDamage) {
+        super(name, description, physicalDamage, magicDamage, elementType, tier, critRate, critDamage);
+    }
 }

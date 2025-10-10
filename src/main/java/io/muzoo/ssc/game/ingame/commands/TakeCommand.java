@@ -4,7 +4,7 @@ import io.muzoo.ssc.game.PlayManager;
 import io.muzoo.ssc.game.ingame.InGameCommand;
 import io.muzoo.ssc.game.items.Gold;
 import io.muzoo.ssc.game.items.Item;
-import io.muzoo.ssc.game.items.Map;
+import io.muzoo.ssc.game.items.MapItem;
 import io.muzoo.ssc.game.map.Gate;
 import io.muzoo.ssc.game.player.Player;
 import io.muzoo.ssc.game.world.WorldItemManager;
@@ -55,8 +55,8 @@ public class TakeCommand extends GameCommand {
             "You picked up: %s%n" + GameConstants.RESET, tierdName);
         System.out.println("Description: " + item.getDescription());
 
-        if (item instanceof Map) {
-            ((Map) item).applyUnlock(playManager);
+        if (item instanceof MapItem) {
+            ((MapItem) item).applyUnlock(playManager);
         }
         return false;
     }

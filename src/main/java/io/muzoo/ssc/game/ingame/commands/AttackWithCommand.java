@@ -54,11 +54,25 @@ public class AttackWithCommand extends GameCommand {
             magicDamage = player.getMagicDmg() + weapon.getMagicDamage();
         }
 
-        // total damage
-        double totalDamage = (physicalDamage + magicDamage) * multiplier;
+
+        double baseDamage = (physicalDamage + magicDamage) * multiplier;
+
+        // critical damage
+        double combinedCritRate = player.getCritRate() + weapon.getCritRate();
+        double combinedCritDmg = player.getCritDmg() + weapon.getCritDamage();
+
+        boolean isCrit = Math.random() * 100.0 < combinedCritRate;
+        double critMultiplier = isCrit ? (1.0 + combinedCritDmg / 100) : 1.0;
+
+        double totalDamage = baseDamage * critMultiplier;
         int damageInt = (int) Math.round(totalDamage);
 
+        if (isCrit) {
+            System.out.println(GameConstants.YELLOW + "★ CRITICAL HIT! ★" + GameConstants.RESET);
+        }
+
         boss.takeDamage(damageInt);
+
         System.out.printf("You attack with %s and dealt %s damage! (%.1fx elemental bonus)\n", weapon.getName(), damageInt, multiplier);
         System.out.printf("Boss HP: %d\n", boss.getHp());
 

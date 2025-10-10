@@ -38,6 +38,16 @@ public class ItemFactory {
                         ItemTier.RARE
                 );
 
+            case "demonkingslongsword":
+                return new Sword(
+                        "Demon King's Long Sword",
+                        "Forged in darkness, this blade radiates overwhelming power.",
+                        300, 300,
+                        ElementType.DARK,
+                        ItemTier.IMMORTAL,
+                        50, 100
+                );
+
 
             case "healingpotion":
                 return new HealingPotion(
@@ -48,11 +58,27 @@ public class ItemFactory {
                 );
 
             case "mapv1":
-                return new Map(
+                return new MapItem(
                         "Map-V1",
                         "A parchment that reveals nearby Gates.",
                         1,
                         ItemTier.COMMON
+                );
+
+            case "mapv2":
+                return new MapItem(
+                        "Map-V2",
+                        "A parchment that reveals nearby Gates.",
+                        2,
+                        ItemTier.UNCOMMON
+                );
+
+            case "mapv3":
+                return new MapItem(
+                        "Map-V3",
+                        "A parchment that reveals nearby Gates.",
+                        3,
+                        ItemTier.RARE
                 );
 
             case "simple key":

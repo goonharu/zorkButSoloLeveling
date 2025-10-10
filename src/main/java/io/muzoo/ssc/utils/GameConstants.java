@@ -12,6 +12,12 @@ public class GameConstants {
     public static final String DARK_PURPLE = "\u001B[38;5;55m"; // deeper violet
     public static final String BLACK = "\u001B[30m";
     public static final String RED = "\u001B[31m";
+    public static final String GREEN = "\u001B[32m";
+    public static final String YELLOW  = "\u001B[33m";
+    public static final String BLUE = "\u001B[34m";
+    public static final String MAGENTA = "\u001B[35m";
+    public static final String CYAN    = "\u001B[36m";
+    public static final String WHITE   = "\u001B[37m";
 
     // Tier Colors
     public static final String TIER_COMMON      = "\u001B[37m";  // White / Gray
@@ -27,6 +33,7 @@ public class GameConstants {
     public static final String BULLET = " » ";
     public static final String DIVIDER = "------------------------------------------------------------";
     public static final String TITLE_GLOW = "✦";
+    public static final String CENTER = "                                   ";
 
     // Message
     public static final String WELCOME_MESSAGE = "Welcome, Hunter.";

@@ -6,11 +6,7 @@ import io.muzoo.ssc.game.player.Player;
 public class GoblinLord extends AbstractMonster {
 
     public GoblinLord() {
-        super("Goblin Lord", 250, 20, ElementType.ELECTRIC);
-
-        this.rewardHp = 30;
-        this.rewardAtk = 5;
-        this.rewardMagic = 0;
+        super("Goblin Lord", 250, 20, ElementType.ELECTRIC, 30, 0, 5);
     }
 
      @Override

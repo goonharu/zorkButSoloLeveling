@@ -6,13 +6,7 @@ import io.muzoo.ssc.game.player.Player;
 public class WerewolvesLord extends AbstractMonster {
 
     public WerewolvesLord() {
-
-        super("Werewolves Lord", 100, 10, ElementType.FIRE);
-
-        // Reward Values
-        this.rewardHp = 10;
-        this.rewardAtk = 5;
-        this.rewardMagic = 0;
+        super("Werewolves Lord", 100, 10, ElementType.FIRE, 10, 5, 0);
 
     }
 

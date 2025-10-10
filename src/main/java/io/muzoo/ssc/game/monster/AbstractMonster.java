@@ -18,11 +18,14 @@ public abstract class AbstractMonster implements Monster {
     protected int rewardAtk;
     protected int rewardMagic;
 
-    public AbstractMonster(String name, int hp, int atk, ElementType elementType) {
+    public AbstractMonster(String name, int hp, int atk, ElementType elementType, int rewardHp, int rewardAtk, int rewardMagic) {
         this.name = name;
         this.hp = hp;
         this.atk = atk;
         this.elementType = elementType;
+        this.rewardHp = rewardHp;
+        this.rewardAtk = rewardAtk;
+        this.rewardMagic = rewardMagic;
     }
 
     @Override

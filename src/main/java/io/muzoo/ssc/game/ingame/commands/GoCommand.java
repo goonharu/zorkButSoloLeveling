@@ -47,6 +47,10 @@ public class GoCommand extends GameCommand {
         System.out.println(targetGate.getDescription());
         System.out.println(map.getVisibleExits(targetGate, player));
 
+        // Rest Spot
+        playManager.getRestSpotService().onEnter(targetGate, playManager);
+
+        // Boss Alert
         if (targetGate.hasBoss() && !targetGate.isBossDefeated() && !targetGate.isBossAnnounced()) {
             System.out.println(GameConstants.RED + "⚠ You sense a powerful presence nearby..." + GameConstants.RESET);
             System.out.println("Something dangerous lurks within this gate.");

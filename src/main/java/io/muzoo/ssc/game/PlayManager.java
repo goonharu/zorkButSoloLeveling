@@ -5,6 +5,7 @@ import io.muzoo.ssc.game.ingame.commands.GameCommand;
 import io.muzoo.ssc.game.map.Gate;
 import io.muzoo.ssc.game.map.GateMap;
 import io.muzoo.ssc.game.player.Player;
+import io.muzoo.ssc.game.rest.RestSpotService;
 import io.muzoo.ssc.utils.GameConstants;
 
 import java.io.BufferedReader;
@@ -21,6 +22,7 @@ public class PlayManager {
     private Gate currentGate;
     private Player player;
     private int mapStage = 0;
+    private final RestSpotService restSpotService;
 
     public PlayManager(String mapName) {
         this.mapName = mapName;
@@ -29,11 +31,15 @@ public class PlayManager {
         this.gateMap = new GateMap();
         this.currentGate = gateMap.getStartingGate();
         this.player = new Player("Hunter");
+        this.restSpotService = new RestSpotService();
     }
 
     public void start() {
         printMissionHeader();
         printStoryIntro("/story_intro.txt");
+
+//        // to test
+//        restSpotService.printShopMenu(player);
 
         System.out.println("\n" + GameConstants.LIGHT_PURPLE + "Your mission begins now. Type 'help' or 'map' to begin." + GameConstants.RESET);
 
@@ -112,11 +118,19 @@ public class PlayManager {
     }
 
     public void unlockMapStage(int newStage) {
-        if (newStage > mapStage) {
+        if (newStage >mapStage) {
             mapStage = newStage;
             System.out.println(GameConstants.LIGHT_PURPLE +
                 "Your map shimmers... New locations are now revealed!" +
                 GameConstants.RESET);
+
+            if (mapStage >= 2) {
+                gateMap.unlockGate3();
+            }
+
+            if (mapStage >= 3) {
+                gateMap.unlockFinalArea();
+            }
         } else {
             System.out.println("Your map already shows these areas.");
         }
@@ -130,6 +144,10 @@ public class PlayManager {
             case 3: return "/maps/full_map.txt";
             default: return "/maps/map_stage0.txt";
         }
+    }
+
+    public RestSpotService getRestSpotService() {
+        return restSpotService;
     }
 }
 

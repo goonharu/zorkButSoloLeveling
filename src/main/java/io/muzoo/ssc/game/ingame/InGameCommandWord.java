@@ -8,6 +8,8 @@ public enum InGameCommandWord {
     USE("use"),
     INFO("info"),
     QUIT("quit"),
+    BUY("buy"),
+    LEAVE("leave"),
     UNKNOWN("?");
 
     private final String commandString;

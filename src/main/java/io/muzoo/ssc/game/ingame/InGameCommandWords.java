@@ -23,6 +23,8 @@ public class InGameCommandWords {
         commands.put(InGameCommandWord.TAKE, new TakeCommand());
         commands.put(InGameCommandWord.ATTACK_WITH, new AttackWithCommand());
         commands.put(InGameCommandWord.USE, new UseCommand());
+        commands.put(InGameCommandWord.BUY, new BuyCommand());
+        commands.put(InGameCommandWord.LEAVE, new LeaveCommand());
     }
 
     /**

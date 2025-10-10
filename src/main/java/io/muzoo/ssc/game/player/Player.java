@@ -73,9 +73,8 @@ public class Player {
         this.hp = Math.min(hp, maxHp);
     }
 
-    public void setMaxHp(int maxHp) {
-        this.maxHp = maxHp;
-        if (hp > maxHp) hp = maxHp;
+    public void restoreFullHp() {
+        this.hp = this.maxHp;
     }
 
     public void setAtk(int atk) {
