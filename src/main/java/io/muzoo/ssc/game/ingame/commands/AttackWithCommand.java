@@ -4,9 +4,12 @@ import io.muzoo.ssc.game.PlayManager;
 import io.muzoo.ssc.game.ingame.InGameCommand;
 import io.muzoo.ssc.game.items.Weapon;
 import io.muzoo.ssc.game.map.Gate;
+import io.muzoo.ssc.game.monster.GiantSerpent;
 import io.muzoo.ssc.game.monster.Monster;
 import io.muzoo.ssc.game.player.Player;
 import io.muzoo.ssc.utils.GameConstants;
+
+import java.util.Arrays;
 
 public class AttackWithCommand extends GameCommand {
 
@@ -87,9 +90,26 @@ public class AttackWithCommand extends GameCommand {
                     boss.getRewardAtk(),
                     boss.getRewardMagic()
             );
+
+            if (boss.getName().equalsIgnoreCase("Psycho Hunter")) {
+
+                playManager.getGateMap().getLootTable()
+                        .addDynamicLoot("seoul",
+                                Arrays.asList("equivalentexchange", "gold10", "cursekey", "healingpotion"));
+
+                // add Psycho Hunter’s drops into Seoul immediately
+                playManager.getGateMap()
+                        .getWorldItemManager()
+                        .addItemsByIds(currentGate, java.util.Arrays.asList("equivalentexchange", "gold10", "cursekey"));
+            }
+
              // Show the available loot
              System.out.println(GameConstants.LIGHT_PURPLE + "Loot dropped." + GameConstants.RESET);
              playManager.getGateMap().printDropsForGate(currentGate);
+
+             if (boss instanceof GiantSerpent) {
+                 playManager.getGateMap().spawnPsychoHunterInSeoul();
+             }
              return false;
         }
 

@@ -14,17 +14,13 @@ public class AccessController {
 
     public AccessResult checkAccess(Gate from, String direction, Player player, boolean silent) {
         Gate target = from.getExit(direction);
+
         if (target == null) return new AccessResult(false, false, null);
 
         String name = target.getName().toLowerCase();
 
-        if (!gateMap.isGate3Unlocked() && (name.contains("gate 3") || name.contains("the door") ||
+        if (!gateMap.isGate3Unlocked() && (name.contains("gate 3") ||
                 name.contains("gate 4") || name.contains("red gate") || name.contains("dungeon"))) {
-            return new AccessResult(false, false, null);
-        }
-
-        if (!gateMap.isDoorUnlocked() && (name.contains("the door") || name.contains("gate 4") ||
-                name.contains("red gate") || name.contains("dungeon"))) {
             return new AccessResult(false, false, null);
         }
 
@@ -36,19 +32,24 @@ public class AccessController {
         // Key lock
         if (target.isLocked()) {
             String required = target.getRequiredItemId();     // e.g., "Simple Key"
-            boolean hasKey = (player != null && player.getInventory().hasItem(required));
+            boolean hasKey = player != null && player.getInventory().findItem(required) != null;
 
             if (!hasKey) {
                 if (!silent) System.out.println("The path is locked. You need a " + required + ".");
                 return new AccessResult(false, true, required);
             }
 
-        // player has key → unlock & consume
+            if (silent) {
+                return new AccessResult(true, false, null);
+            }
+
+            var keyItem = player.getInventory().findItem(required);
+            if (keyItem != null) {
+                player.getInventory().removeItem(keyItem);
+            }
+            target.unlock();
             if (!silent) {
-                target.unlock();
-                System.out.println("You used " + required + " to unlock the path!");
-                var keyItem = player.getInventory().findItem(required);
-                if (keyItem != null) player.getInventory().removeItem(keyItem);
+                System.out.println("You used " + required + " to unlock " + target.getName() + "!");
             }
         }
         return new AccessResult(true, false, null);

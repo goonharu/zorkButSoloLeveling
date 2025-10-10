@@ -51,7 +51,7 @@ public class GoCommand extends GameCommand {
         playManager.getRestSpotService().onEnter(targetGate, playManager);
 
         // Boss Alert
-        if (targetGate.hasBoss() && !targetGate.isBossDefeated() && !targetGate.isBossAnnounced()) {
+        if (targetGate.hasBoss() && !targetGate.isBossDefeated()) {
             System.out.println(GameConstants.RED + "⚠ You sense a powerful presence nearby..." + GameConstants.RESET);
             System.out.println("Something dangerous lurks within this gate.");
             targetGate.setBossAnnounced(true);

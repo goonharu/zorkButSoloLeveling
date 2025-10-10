@@ -2,8 +2,7 @@ package io.muzoo.ssc.game.map;
 
 import io.muzoo.ssc.game.items.Item;
 import io.muzoo.ssc.game.items.ItemFactory;
-import io.muzoo.ssc.game.monster.GoblinLord;
-import io.muzoo.ssc.game.monster.WerewolvesLord;
+import io.muzoo.ssc.game.monster.*;
 import io.muzoo.ssc.game.player.Player;
 import io.muzoo.ssc.game.world.GateLootTable;
 import io.muzoo.ssc.game.world.WorldItemManager;
@@ -22,8 +21,8 @@ public class GateMap {
 
     // progression flags
     private boolean gate3Unlocked = false;
-    private boolean doorUnlocked = false;
     private boolean finalAreaUnlocked = false;
+    private boolean simpleKeyUsed = false;
 
     private final Gate startingGate;
 
@@ -57,10 +56,13 @@ public class GateMap {
 
         // key Mechanics
         rest.requireItem("Simple Key");
+        theDoor.requireItem("Curse Key");
 
         // Bosses in each Gates
         gate1.setBoss(new WerewolvesLord());
         gate2.setBoss(new GoblinLord());
+        gate3.setBoss(new GiantSerpent());
+        theDoor.setBoss(new Igris());
 
         // starting map
         link(seoul, "east", gate1, "west");
@@ -126,6 +128,15 @@ public class GateMap {
         System.out.println(GameConstants.TITLE_GLOW + "A new area unlocked. Check the Map." + GameConstants.TITLE_GLOW);
     }
 
+    /** Spawn Psycho Hunter in Seoul after Giant Serpent is defeated. */
+    public void spawnPsychoHunterInSeoul() {
+        // reset/assign boss state on Seoul
+        seoul.setBoss(new PsychoHunter());
+        seoul.setBossDefeated(false);
+        seoul.setBossAnnounced(false);
+        System.out.println("A sinister presence emerges back in Seoul...");
+    }
+
     // After clearing Gate 2
     public void unlockGate3() {
         if (gate3Unlocked) return;
@@ -133,13 +144,6 @@ public class GateMap {
         newAreaAlert();
     }
 
-
-    // After a battle in Seoul
-    public void unlockDoor() {
-        if (doorUnlocked) return;
-        doorUnlocked = true;
-        newAreaAlert();
-    }
 
     // After defeating the Door
     public void unlockFinalArea() {
@@ -152,10 +156,6 @@ public class GateMap {
         return gate3Unlocked;
     }
 
-    public boolean isDoorUnlocked() {
-        return doorUnlocked;
-    }
-
     public boolean isFinalAreaUnlocked() {
         return finalAreaUnlocked;
     }
@@ -166,6 +166,18 @@ public class GateMap {
 
     public WorldItemManager getWorldItemManager() {
         return worldItemManager;
+    }
+
+    public GateLootTable getLootTable() {
+        return lootTable;
+    }
+
+    public boolean isSimpleKeyUsed() {
+        return simpleKeyUsed;
+    }
+
+    public void setSimpleKeyUsed(boolean used) {
+        this.simpleKeyUsed = used;
     }
 
     public Gate getGate(String name) {

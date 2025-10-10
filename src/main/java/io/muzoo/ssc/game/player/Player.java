@@ -19,7 +19,7 @@ public class Player {
         this.name = name;
         this.maxHp = 100;
         this.hp = maxHp;
-        this.atk = 10;
+        this.atk = 10; // set this back to 10
         this.magicDmg = 10;
         this.critRate = 0.0;
         this.critDmg = 0.0;

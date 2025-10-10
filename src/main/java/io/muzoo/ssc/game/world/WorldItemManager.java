@@ -1,6 +1,7 @@
 package io.muzoo.ssc.game.world;
 
 import io.muzoo.ssc.game.items.Item;
+import io.muzoo.ssc.game.items.ItemFactory;
 import io.muzoo.ssc.game.map.Gate;
 
 import java.util.*;
@@ -39,7 +40,14 @@ public class WorldItemManager {
 
     public boolean canTakeItemsFromGate(Gate gate) {
         // First Seoul Version is allowed.
-        if (gate.getName().equalsIgnoreCase("seoul")) return true;
+        if (gate.getName().equalsIgnoreCase("seoul")) {
+            // for new seoul after gate 3
+            if(gate.hasBoss()) {
+                return gate.isBossDefeated();
+            }
+            return true;
+        }
+
 
         // Other gates require boss defeat
         return gate.isBossDefeated();
@@ -51,5 +59,16 @@ public class WorldItemManager {
         StringBuilder sb = new StringBuilder();
         for (Item i : items) sb.append(i.getName()).append(", ");
         return sb.substring(0, sb.length() - 2);
+    }
+
+
+    public void addItemsByIds(Gate gate, java.util.List<String> ids) {
+        for (String id : ids) {
+            try {
+                addItemToGate(gate, ItemFactory.createItem(id));
+            } catch (Exception e) {
+                System.err.println("Unknown item id: " + id);
+         }
+       }
     }
 }

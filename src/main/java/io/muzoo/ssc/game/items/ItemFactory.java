@@ -38,6 +38,33 @@ public class ItemFactory {
                         ItemTier.RARE
                 );
 
+            case "venomfang":
+                return new Sword(
+                        "Venom Fang",
+                        "A sleek, serpent-fang blade dripping with deadly venom. +25 Physical Water Damage",
+                        25, 0,
+                        ElementType.WATER,
+                        ItemTier.RARE
+                );
+
+            case "equivalentexchange":
+                return new Wand(
+                        "Equivalent Exchange",
+                        "A mysterious ring radiating light energy — grants immense magical power at no physical cost. +30 Magic Light Damage",
+                        30,
+                        ElementType.LIGHT,
+                        ItemTier.SUPER_RARE
+                );
+
+            case "knightkiller":
+                return new Sword(
+                        "Knight Killer",
+                        "A cursed sword said to slay even kings. It radiates dark energy. +30 Physical Dark Damage",
+                        30, 0,
+                        ElementType.DARK,
+                        ItemTier.SUPER_RARE
+                );
+
             case "demonkingslongsword":
                 return new Sword(
                         "Demon King's Long Sword",
@@ -81,13 +108,28 @@ public class ItemFactory {
                         ItemTier.RARE
                 );
 
+            case "cursekey":
+            case "curse key":
+                return new GateKey(
+                        "Curse Key",
+                        "A key cloaked with bizzare aura",
+                        ItemTier.RARE
+                );
+
             case "simple key":
             case "simplekey":
-                return new SimpleKey();
+                return new GateKey(
+                        "Simple Key",
+                        "A small bronze key that unlocks certain sealed paths.",
+                        ItemTier.UNCOMMON
+                );
 
 
             case "gold10":
                 return new Gold(10);
+
+            case "gold100":
+                return new Gold(100);
 
             default:
                 throw new IllegalArgumentException("Unknown item ID: " + itemId);
