@@ -12,6 +12,7 @@ public class Player {
     private double critRate;
     private double critDmg;
     private int gold;
+    private boolean inDungeon = false;
 
     private final Inventory inventory;
 
@@ -19,7 +20,7 @@ public class Player {
         this.name = name;
         this.maxHp = 100;
         this.hp = maxHp;
-        this.atk = 10; // set this back to 10
+        this.atk = 10000; // set this back to 10
         this.magicDmg = 10;
         this.critRate = 0.0;
         this.critDmg = 0.0;
@@ -145,7 +146,15 @@ public class Player {
             oldAtk, atk,
             oldMagic, magicDmg
         );
-}
+    }
+
+    public boolean isInDungeon() {
+        return inDungeon;
+    }
+
+    public void setInDungeon(boolean inDungeon) {
+        this.inDungeon = inDungeon;
+    }
 
 
 }

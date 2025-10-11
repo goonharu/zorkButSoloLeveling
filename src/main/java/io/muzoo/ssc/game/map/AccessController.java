@@ -1,6 +1,7 @@
 package io.muzoo.ssc.game.map;
 
 import io.muzoo.ssc.game.player.Player;
+import io.muzoo.ssc.utils.GameConstants;
 
 public class AccessController {
 
@@ -26,6 +27,11 @@ public class AccessController {
 
         if (!gateMap.isFinalAreaUnlocked() && (name.contains("gate 4") || name.contains("red gate") ||
                 name.contains("dungeon"))) {
+            return new AccessResult(false, false, null);
+        }
+
+        if (player != null && player.isInDungeon() && from.getName().equalsIgnoreCase("Floor 1") && direction.equalsIgnoreCase("down")) {
+            if (!silent) System.out.println(GameConstants.DARK_PURPLE + "A powerful barrier prevents you from leaving the Dungeon! Perhaps, try beating the guardian at the top of the dungeon?" + GameConstants.RESET);
             return new AccessResult(false, false, null);
         }
 

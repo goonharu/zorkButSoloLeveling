@@ -65,13 +65,52 @@ public class ItemFactory {
                         ItemTier.SUPER_RARE
                 );
 
+            case "orbofavarice":
+                return new Wand(
+                        "Orb of Avarice",
+                        "A curse orb radiating fiery greed.",
+                        40,
+                        ElementType.FIRE,
+                        ItemTier.SUPER_RARE
+                );
+
+            case "baruka's grimoire":
+            case "barukasgrimoire":
+                return new Wand(
+                        "Baruka's Grimoire",
+                         "A tome brimming with storm sigils.",
+                        40,
+                        ElementType.ELECTRIC,
+                        ItemTier.SUPER_RARE
+                );
+
+            case "dragonstrident":
+                return new Wand(
+                    "Dragon's Trident",
+                    "A legendary wand pulsing with the power of frozen storms.",
+                    40,
+                    ElementType.WATER,
+                    ItemTier.SUPER_RARE
+                );
+
+            case "bluemonsoon":
+                return new Sword(
+                    "Blue Monsoon",
+                    "A blade of pure skyfire—its edge sings against the dark.",
+                    100,
+                    0,
+                    ElementType.LIGHT,
+                    ItemTier.ULTRA_RARE
+                );
+
+
             case "demonkingslongsword":
                 return new Sword(
                         "Demon King's Long Sword",
                         "Forged in darkness, this blade radiates overwhelming power.",
                         300, 300,
                         ElementType.DARK,
-                        ItemTier.IMMORTAL,
+                        ItemTier.LEGENDARY,
                         50, 100
                 );
 
@@ -108,6 +147,13 @@ public class ItemFactory {
                         ItemTier.RARE
                 );
 
+            case "???":
+                return new GateKey(
+                        "???",
+                        "A strange key that hums faintly. It might open the Dungeon.",
+                        ItemTier.SUPER_RARE
+                );
+
             case "cursekey":
             case "curse key":
                 return new GateKey(
@@ -128,8 +174,14 @@ public class ItemFactory {
             case "gold10":
                 return new Gold(10);
 
+            case "gold50":
+                return new Gold(50);
+
             case "gold100":
                 return new Gold(100);
+
+            case "gold500":
+                return new Gold(500);
 
             default:
                 throw new IllegalArgumentException("Unknown item ID: " + itemId);

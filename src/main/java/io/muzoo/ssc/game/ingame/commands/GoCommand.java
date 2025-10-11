@@ -43,6 +43,25 @@ public class GoCommand extends GameCommand {
         // Move the player
         playManager.setCurrentGate(targetGate);
 
+        String gateName = targetGate.getName().toLowerCase();
+        if (gateName.equalsIgnoreCase("floor 1")) {
+            player.setInDungeon(true);
+        } else {
+            player.setInDungeon(false);
+        }
+
+        String fromName = currentGate.getName().toLowerCase();
+
+        // If moving up between dungeon floors, restore full HP
+        if (player.isInDungeon() && direction.equalsIgnoreCase("up")
+                && (fromName.startsWith("floor") || fromName.equals("dungeon"))
+                && (gateName.startsWith("floor") || gateName.equals("final floor"))) {
+            player.restoreFullHp();
+            System.out.println(GameConstants.GREEN +
+                "You ascend deeper into the Dungeon. Your wounds fade — HP fully restored!" +
+                GameConstants.RESET);
+        }
+
         System.out.println("\n" + targetGate.getName());
         System.out.println(targetGate.getDescription());
         System.out.println(map.getVisibleExits(targetGate, player));

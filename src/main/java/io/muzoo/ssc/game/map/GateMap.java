@@ -27,6 +27,8 @@ public class GateMap {
     private final Gate startingGate;
 
     private final Gate seoul, gate1, gate2, gate3, rest, theDoor, gate4, redGate, dungeon;
+    // dungeon floors
+    private final Gate dungeonF1, dungeonF2, dungeonF3, dungeonF4, dungeonF5;
 
     public GateMap() {
         worldItemManager = new WorldItemManager();
@@ -39,10 +41,16 @@ public class GateMap {
         gate2 = new Gate("Gate 2", "A hot riot place filled with Goblins");
         gate3 = new Gate("Gate 3","A colder, darker gate with a Great Serpent." );
         rest = new Gate("Rest Spot", "A safe zone where you can heal and reload.");
-        theDoor = new Gate("The Door", "A mysterious door which requires a simple key.");
-        gate4 = new Gate("Gate 4", "A portal connecting to the base of Orc.");
+        theDoor = new Gate("The Door", "A mysterious door with a Knight guarding its throne.");
+        gate4 = new Gate("Gate 4", "⚔ You step into the radiant halls of the Orc Lord. Light blazes, and your shadow trembles...");
         redGate = new Gate("Red Gate", "A Gate filled with chaos");
-        dungeon = new Gate("Dungeon", "An area specific for Heroes who want to kill the Demon King and Ascend to the other side,");
+        dungeon = new Gate("Dungeon",
+                "An area specific for Heroes who want to kill the Demon King and Ascend to the other side. Warning You can no longer leave the dungeon.");
+        dungeonF1 = new Gate("Floor 1", "The entrance of the dungeon guarded by 3 headed mythical creature");
+        dungeonF2 = new Gate("Floor 2", "A deserted snow field protected by fierce Ice Dragons");
+        dungeonF3 = new Gate("Floor 3", "A vast castle room with a multiple headed immortal creature");
+        dungeonF4 = new Gate("Floor 4", "An entrance to the Monarch's throne guarded by its knights");
+        dungeonF5 = new Gate("Final Floor", "The floor the Demon Monarch resides.");
 
         gates.put("seoul", seoul);
         gates.put("gate1", gate1);
@@ -53,16 +61,29 @@ public class GateMap {
         gates.put("gate4", gate4);
         gates.put("redgate", redGate);
         gates.put("dungeon", dungeon);
+        gates.put("dungeonf1", dungeonF1);
+        gates.put("dungeonf2", dungeonF2);
+        gates.put("dungeonf3", dungeonF3);
+        gates.put("dungeonf4", dungeonF4);
+        gates.put("dungeonf5", dungeonF5);
 
         // key Mechanics
         rest.requireItem("Simple Key");
         theDoor.requireItem("Curse Key");
+        dungeon.requireItem("???");
 
         // Bosses in each Gates
         gate1.setBoss(new WerewolvesLord());
         gate2.setBoss(new GoblinLord());
         gate3.setBoss(new GiantSerpent());
         theDoor.setBoss(new Igris());
+        gate4.setBoss(new OrcLord());
+        redGate.setBoss(new Baruka());
+        dungeonF1.setBoss(new Ceberus());
+        dungeonF2.setBoss(new Velzard());
+        dungeonF3.setBoss(new Hydra());
+        dungeonF4.setBoss(new Knights());
+        dungeonF5.setBoss(new DemonKing());
 
         // starting map
         link(seoul, "east", gate1, "west");
@@ -77,6 +98,12 @@ public class GateMap {
         link(gate4, "south", redGate, "north");
         link(gate3, "south", dungeon, "north");
 
+        // dungeon floors
+        link(dungeon, "up", dungeonF1, "down");
+        link(dungeonF1, "up", dungeonF2, "down");
+        link(dungeonF2, "up", dungeonF3, "down");
+        link(dungeonF3, "up", dungeonF4, "down");
+        link(dungeonF4, "up", dungeonF5, "down");
         // Initialize loot for each gate
         populateGateLoots();
 

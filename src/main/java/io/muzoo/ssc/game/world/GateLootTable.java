@@ -17,9 +17,14 @@ public class GateLootTable {
         lootTable.put("gate 3", new ArrayList<>(Arrays.asList("venomfang", "gold10", "healingpotion")));
         lootTable.put("rest spot", Collections.emptyList());
         lootTable.put("the door", new ArrayList<>(Arrays.asList("knightkiller", "gold100", "healingpotion")));
-        lootTable.put("gate 4", Collections.emptyList());
-        lootTable.put("red gate", Collections.emptyList());
+        lootTable.put("gate 4", new ArrayList<>(Arrays.asList("orbofavarice", "gold50", "healingpotion")));
+        lootTable.put("red gate", new ArrayList<>(Arrays.asList("barukasgrimoire", "gold50", "healingpotion")));
         lootTable.put("dungeon", Collections.emptyList());
+        lootTable.put("floor 1", new ArrayList<>(Arrays.asList("gold500")));
+        lootTable.put("floor 2", new ArrayList<>(Arrays.asList("dragonstrident", "gold500")));
+        lootTable.put("floor 3", new ArrayList<>(Arrays.asList("gold500")));
+        lootTable.put("floor 4", new ArrayList<>(Arrays.asList("bluemonsoon", "gold500")));
+        lootTable.put("final floor", Collections.emptyList());
     }
 
     public List<Item> getDropsForGate(String gateName) {
