@@ -5,6 +5,7 @@ import io.muzoo.ssc.game.player.Player;
 
 public class WerewolvesLord extends AbstractMonster {
 
+    // set atk back to 10
     public WerewolvesLord() {
         super("Werewolves Lord", 100, 10, ElementType.FIRE, 10, 5, 0);
 

@@ -24,4 +24,7 @@ public interface Monster {
     int getRewardHp();
     int getRewardAtk();
     int getRewardMagic();
+
+    void reset();
+
 }

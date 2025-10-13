@@ -45,7 +45,7 @@ public class GateMap {
         gate4 = new Gate("Gate 4", "⚔ You step into the radiant halls of the Orc Lord. Light blazes, and your shadow trembles...");
         redGate = new Gate("Red Gate", "A Gate filled with chaos");
         dungeon = new Gate("Dungeon",
-                "An area specific for Heroes who want to kill the Demon King and Ascend to the other side. Warning You can no longer leave the dungeon.");
+                "An area specific for Heroes who want to kill the Demon King and Ascend to the other side. Warning You cannot leave the dungeon.");
         dungeonF1 = new Gate("Floor 1", "The entrance of the dungeon guarded by 3 headed mythical creature");
         dungeonF2 = new Gate("Floor 2", "A deserted snow field protected by fierce Ice Dragons");
         dungeonF3 = new Gate("Floor 3", "A vast castle room with a multiple headed immortal creature");
@@ -219,5 +219,28 @@ public class GateMap {
         if (!drops.equals("No items here.")) {
             System.out.println(GameConstants.LIGHT_PURPLE + "Possible Drops: " + GameConstants.RESET + drops);
         }
+    }
+
+    public void resetDungeonBosses() {
+        Gate[] dungeonFloors = {
+            getGate("dungeonf1"),
+            getGate("dungeonf2"),
+            getGate("dungeonf3"),
+            getGate("dungeonf4"),
+            getGate("dungeonf5")
+        };
+        for (Gate floor : dungeonFloors) {
+            if (floor != null && floor.getBoss() != null) {
+                floor.getBoss().reset();
+                floor.setBossDefeated(false);
+                floor.setBossAnnounced(false);
+                System.out.println(GameConstants.DARK_PURPLE +
+                        "[Dungeon Reset] " + floor.getName() + " boss revived: " +
+                        floor.getBoss().getName() + GameConstants.RESET);
+            }
+        }
+        System.out.println(GameConstants.RED +
+            "The dungeon trembles... Its guardians rise once again." +
+            GameConstants.RESET);
     }
 }

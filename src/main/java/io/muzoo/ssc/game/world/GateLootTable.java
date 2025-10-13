@@ -19,7 +19,7 @@ public class GateLootTable {
         lootTable.put("the door", new ArrayList<>(Arrays.asList("knightkiller", "gold100", "healingpotion")));
         lootTable.put("gate 4", new ArrayList<>(Arrays.asList("orbofavarice", "gold50", "healingpotion")));
         lootTable.put("red gate", new ArrayList<>(Arrays.asList("barukasgrimoire", "gold50", "healingpotion")));
-        lootTable.put("dungeon", Collections.emptyList());
+        lootTable.put("dungeon", new ArrayList<>(Arrays.asList("runestone")));
         lootTable.put("floor 1", new ArrayList<>(Arrays.asList("gold500")));
         lootTable.put("floor 2", new ArrayList<>(Arrays.asList("dragonstrident", "gold500")));
         lootTable.put("floor 3", new ArrayList<>(Arrays.asList("gold500")));

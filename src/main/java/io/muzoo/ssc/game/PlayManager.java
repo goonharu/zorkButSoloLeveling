@@ -7,7 +7,7 @@ import io.muzoo.ssc.game.map.GateMap;
 import io.muzoo.ssc.game.player.Player;
 import io.muzoo.ssc.game.rest.RestSpotService;
 import io.muzoo.ssc.utils.GameConstants;
-
+import io.muzoo.ssc.game.AscensionSequence;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
@@ -23,6 +23,7 @@ public class PlayManager {
     private Player player;
     private int mapStage = 0;
     private final RestSpotService restSpotService;
+    private final AscensionSequence ascensionSequence;
 
     public PlayManager(String mapName) {
         this.mapName = mapName;
@@ -32,15 +33,12 @@ public class PlayManager {
         this.currentGate = gateMap.getStartingGate();
         this.player = new Player("Hunter");
         this.restSpotService = new RestSpotService();
+        this.ascensionSequence = new AscensionSequence(this);
     }
 
     public void start() {
         printMissionHeader();
         printStoryIntro("/story_intro.txt");
-
-//        // to test
-//        restSpotService.printShopMenu(player);
-
         System.out.println("\n" + GameConstants.LIGHT_PURPLE + "Your mission begins now. Type 'help' or 'map' to begin." + GameConstants.RESET);
 
         enterGate(currentGate);
@@ -148,6 +146,42 @@ public class PlayManager {
 
     public RestSpotService getRestSpotService() {
         return restSpotService;
+    }
+
+    public AscensionSequence getAscensionSequence() {
+        return ascensionSequence;
+    }
+
+    public void handlePlayerDeath() {
+        Player player = getPlayer();
+        player.restoreFullHp();
+
+        if (player.isInDungeon()) {
+            // respawn the dungeon bosses
+            gateMap.resetDungeonBosses();
+            // put the player out of the dungeon
+            player.setInDungeon(false);
+            System.out.println(GameConstants.PURPLE +
+                    "The dungeon rejects your corpse... You awaken outside." +
+                    GameConstants.RESET);
+        }
+
+        Gate respawnGate;
+
+        if (gateMap.getGate("rest").isLocked()) {
+            respawnGate = gateMap.getGate("seoul");
+            System.out.println(GameConstants.LIGHT_PURPLE +
+                "You collapse... but your consciousness returns to Seoul." +
+                GameConstants.RESET);
+        } else {
+            respawnGate = gateMap.getGate("rest");
+            System.out.println(GameConstants.LIGHT_PURPLE +
+                "Your body reforms at the Rest Spot... safe once more." +
+                GameConstants.RESET);
+        }
+
+        setCurrentGate(respawnGate);
+        enterGate(respawnGate);
     }
 }
 

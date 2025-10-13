@@ -7,6 +7,7 @@ public abstract class AbstractMonster implements Monster {
 
     protected String name;
     protected int hp;
+    protected int maxHp;
     protected int atk;
     protected ElementType elementType;
 
@@ -21,6 +22,7 @@ public abstract class AbstractMonster implements Monster {
     public AbstractMonster(String name, int hp, int atk, ElementType elementType, int rewardHp, int rewardAtk, int rewardMagic) {
         this.name = name;
         this.hp = hp;
+        this.maxHp = hp;
         this.atk = atk;
         this.elementType = elementType;
         this.rewardHp = rewardHp;
@@ -93,6 +95,12 @@ public abstract class AbstractMonster implements Monster {
 
     @Override
     public int getRewardMagic() { return rewardMagic; }
+
+    @Override
+    public void reset() {
+        this.hp = this.maxHp;
+        this.hasRoared = false;
+    }
 
 
 }

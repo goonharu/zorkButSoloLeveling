@@ -147,6 +147,13 @@ public class ItemFactory {
                         ItemTier.RARE
                 );
 
+            case "runestone":
+                return new GateKey(
+                        "Monarch's Rune Stone",
+                        "A stone held by someone worthy of Monarch's Title.",
+                        ItemTier.LEGENDARY
+                );
+
             case "???":
                 return new GateKey(
                         "???",

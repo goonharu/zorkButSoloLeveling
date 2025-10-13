@@ -44,13 +44,16 @@ public class GoCommand extends GameCommand {
         playManager.setCurrentGate(targetGate);
 
         String gateName = targetGate.getName().toLowerCase();
-        if (gateName.equalsIgnoreCase("floor 1")) {
+        String fromName = currentGate.getName().toLowerCase();
+
+        // Entering or staying in dungeon
+        if (gateName.equals("dungeon") || gateName.startsWith("floor") || gateName.equals("final floor")) {
             player.setInDungeon(true);
-        } else {
+        }
+        // Leaving dungeon (moving back to outside areas)
+        else if (fromName.equals("dungeon") || fromName.startsWith("floor") || fromName.equals("final floor")) {
             player.setInDungeon(false);
         }
-
-        String fromName = currentGate.getName().toLowerCase();
 
         // If moving up between dungeon floors, restore full HP
         if (player.isInDungeon() && direction.equalsIgnoreCase("up")

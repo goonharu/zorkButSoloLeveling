@@ -5,6 +5,7 @@ import io.muzoo.ssc.game.player.Player;
 
 public class GiantSerpent extends AbstractMonster {
 
+    // set atk and hp to 250, 20
     public GiantSerpent() {
         super("Giant Serpent", 250, 20, ElementType.WATER, 30, 5, 0);
     }

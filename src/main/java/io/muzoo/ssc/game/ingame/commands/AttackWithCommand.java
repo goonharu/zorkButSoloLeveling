@@ -9,6 +9,8 @@ import io.muzoo.ssc.game.monster.Monster;
 import io.muzoo.ssc.game.player.Player;
 import io.muzoo.ssc.utils.GameConstants;
 
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
 import java.util.Arrays;
 
 public class AttackWithCommand extends GameCommand {
@@ -103,6 +105,11 @@ public class AttackWithCommand extends GameCommand {
                         .addItemsByIds(currentGate, java.util.Arrays.asList("equivalentexchange", "gold10", "cursekey"));
             }
 
+            if ("demon king".equalsIgnoreCase(boss.getName())) {
+                playManager.getAscensionSequence().trigger(new BufferedReader(new InputStreamReader(System.in)));
+                return false;
+            }
+
              // Show the available loot
              System.out.println(GameConstants.LIGHT_PURPLE + "Loot dropped." + GameConstants.RESET);
              playManager.getGateMap().printDropsForGate(currentGate);
@@ -118,7 +125,8 @@ public class AttackWithCommand extends GameCommand {
 
         if (player.isDead()) {
             System.out.println(GameConstants.RED + "You were defeated..." + GameConstants.RESET);
-            return true;
+            playManager.handlePlayerDeath();
+            return false;
         }
 
         return false;
