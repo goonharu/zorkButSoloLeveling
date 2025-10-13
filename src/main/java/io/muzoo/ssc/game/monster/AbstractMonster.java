@@ -2,6 +2,7 @@ package io.muzoo.ssc.game.monster;
 
 import io.muzoo.ssc.game.enums.ElementType;
 import io.muzoo.ssc.game.player.Player;
+import io.muzoo.ssc.utils.HealthBarDisplay;
 
 public abstract class AbstractMonster implements Monster {
 
@@ -59,13 +60,13 @@ public abstract class AbstractMonster implements Monster {
     public void takeDamage(int damage) {
         hp -= damage;
         if ( hp < 0) hp = 0;
+        HealthBarDisplay.display(name, hp, maxHp);
     }
 
     @Override
     public void attackPlayer(Player player) {
         System.out.println(name + " attacks the hunter for " + atk + " damage!");
         player.takeDamage(atk);
-        System.out.println("Player HP: " + player.getHp());
         if (player.getHp() <= 0) {
             System.out.println("You have been defeated by " + name + "...");
         }

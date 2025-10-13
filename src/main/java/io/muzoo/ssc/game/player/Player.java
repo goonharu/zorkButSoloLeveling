@@ -1,6 +1,7 @@
 package io.muzoo.ssc.game.player;
 
 import io.muzoo.ssc.utils.GameConstants;
+import io.muzoo.ssc.utils.HealthBarDisplay;
 
 public class Player {
 
@@ -20,7 +21,7 @@ public class Player {
         this.name = name;
         this.maxHp = 100;
         this.hp = maxHp;
-        this.atk = 1000; // set this back to 10
+        this.atk = 10; // set this back to 10
         this.magicDmg = 10;
         this.critRate = 0.0;
         this.critDmg = 0.0;
@@ -105,6 +106,7 @@ public class Player {
 
     public void takeDamage(int amount) {
         hp = Math.max(0, hp - amount);
+        HealthBarDisplay.display("Player", hp, maxHp);
     }
 
     public Inventory getInventory() {

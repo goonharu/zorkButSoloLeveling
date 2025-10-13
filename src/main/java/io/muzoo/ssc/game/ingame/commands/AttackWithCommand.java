@@ -1,5 +1,6 @@
 package io.muzoo.ssc.game.ingame.commands;
 
+import io.muzoo.ssc.Main;
 import io.muzoo.ssc.game.PlayManager;
 import io.muzoo.ssc.game.ingame.InGameCommand;
 import io.muzoo.ssc.game.items.Weapon;
@@ -79,7 +80,6 @@ public class AttackWithCommand extends GameCommand {
         boss.takeDamage(damageInt);
 
         System.out.printf("You attack with %s and dealt %s damage! (%.1fx elemental bonus)\n", weapon.getName(), damageInt, multiplier);
-        System.out.printf("Boss HP: %d\n", boss.getHp());
 
         // boss defeated?
         if (boss.isDead()) {
@@ -120,8 +120,23 @@ public class AttackWithCommand extends GameCommand {
              return false;
         }
 
+        boolean stunned = false;
+        if (weapon.getStunChance() > 0) {
+            double roll = Math.random() * 100;
+            if (roll < weapon.getStunChance()) {
+                stunned = true;
+                System.out.println(GameConstants.BLUE +
+                    "⚡ The boss is stunned by " + weapon.getName() + "! It cannot counterattack this turn!" +
+                    GameConstants.RESET);
+            }
+        }
+
         // boss counterattack
-        boss.attackPlayer(player);
+        if (!stunned) {
+            boss.attackPlayer(player);
+        } else {
+            System.out.println(GameConstants.LIGHT_PURPLE + "You seize the moment — the boss is immobilized!" + GameConstants.RESET);
+        }
 
         if (player.isDead()) {
             System.out.println(GameConstants.RED + "You were defeated..." + GameConstants.RESET);

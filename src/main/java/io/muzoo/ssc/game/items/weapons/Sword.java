@@ -16,4 +16,11 @@ public class Sword extends Weapon {
                  double critRate, double critDamage) {
         super(name, description, physicalDamage, magicDamage, elementType, tier, critRate, critDamage);
     }
+
+    // overload for stun chance
+    public Sword(String name, String description, int physicalDamage, int magicDamage,
+                 ElementType elementType, ItemTier tier,
+                 double critRate, double critDamage, double stunChance) {
+        super(name, description, physicalDamage, magicDamage, elementType, tier, critRate, critDamage, stunChance);
+    }
 }

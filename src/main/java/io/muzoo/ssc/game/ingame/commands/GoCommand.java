@@ -6,6 +6,7 @@ import io.muzoo.ssc.game.map.AccessController;
 import io.muzoo.ssc.game.map.Gate;
 import io.muzoo.ssc.game.map.GateMap;
 import io.muzoo.ssc.game.player.Player;
+import io.muzoo.ssc.game.world.DroppedItemManager;
 import io.muzoo.ssc.utils.GameConstants;
 
 public class GoCommand extends GameCommand {
@@ -69,6 +70,15 @@ public class GoCommand extends GameCommand {
         System.out.println(targetGate.getDescription());
         System.out.println(map.getVisibleExits(targetGate, player));
 
+        DroppedItemManager dropManager = map.getDroppedItemManager();
+        var dropped = dropManager.getDroppedItems(targetGate);
+        if (!dropped.isEmpty()) {
+            System.out.println(GameConstants.YELLOW + "Dropped Items here:" + GameConstants.RESET);
+            for (var item : dropped) {
+                System.out.println(" - " + item.getName());
+            }
+        }
+
         // Rest Spot
         playManager.getRestSpotService().onEnter(targetGate, playManager);
 
@@ -79,6 +89,14 @@ public class GoCommand extends GameCommand {
             targetGate.setBossAnnounced(true);
         }
 
+        if (targetGate.getName().equalsIgnoreCase("Secret Chamber")) {
+             System.out.println(GameConstants.LIGHT_PURPLE +
+                     "Greeting, Gacha Gamer. I see your desire for far greater power." + GameConstants.RESET);
+            System.out.println(GameConstants.YELLOW +
+                    "The drop rate of Kamish's Wrath is 0.1%. Good luck!" + GameConstants.RESET);
+            System.out.println(GameConstants.DARK_PURPLE +
+                    "Type 'roll' to test your fate..." + GameConstants.RESET);
+        }
         return false;
     }
 }

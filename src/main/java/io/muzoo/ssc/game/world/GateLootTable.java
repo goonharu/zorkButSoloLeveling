@@ -25,6 +25,7 @@ public class GateLootTable {
         lootTable.put("floor 3", new ArrayList<>(Arrays.asList("gold500")));
         lootTable.put("floor 4", new ArrayList<>(Arrays.asList("bluemonsoon", "gold500")));
         lootTable.put("final floor", Collections.emptyList());
+        lootTable.put("secret chamber", new ArrayList<>());
     }
 
     public List<Item> getDropsForGate(String gateName) {

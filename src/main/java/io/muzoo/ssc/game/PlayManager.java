@@ -2,12 +2,12 @@ package io.muzoo.ssc.game;
 
 import io.muzoo.ssc.game.ingame.*;
 import io.muzoo.ssc.game.ingame.commands.GameCommand;
+import io.muzoo.ssc.game.ingame.commands.RollCommand;
 import io.muzoo.ssc.game.map.Gate;
 import io.muzoo.ssc.game.map.GateMap;
 import io.muzoo.ssc.game.player.Player;
 import io.muzoo.ssc.game.rest.RestSpotService;
 import io.muzoo.ssc.utils.GameConstants;
-import io.muzoo.ssc.game.AscensionSequence;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
@@ -37,6 +37,7 @@ public class PlayManager {
     }
 
     public void start() {
+        RollCommand.resetGacha();
         printMissionHeader();
         printStoryIntro("/story_intro.txt");
         System.out.println("\n" + GameConstants.LIGHT_PURPLE + "Your mission begins now. Type 'help' or 'map' to begin." + GameConstants.RESET);

@@ -114,6 +114,15 @@ public class ItemFactory {
                         50, 100
                 );
 
+            case "kamishswrath":
+                return new Sword(
+                        "Kamish's Wrath",
+                        "A blade forged from the bones of the first dragon, wreathed in eternal darkness.(90% Stun Chance)",
+                        450, 450,
+                        ElementType.DARK,
+                        ItemTier.IMMORTAL,
+                        70, 100, 90
+                );
 
             case "healingpotion":
                 return new HealingPotion(
@@ -176,7 +185,6 @@ public class ItemFactory {
                         "A small bronze key that unlocks certain sealed paths.",
                         ItemTier.UNCOMMON
                 );
-
 
             case "gold10":
                 return new Gold(10);

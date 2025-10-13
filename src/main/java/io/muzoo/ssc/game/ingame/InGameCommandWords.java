@@ -25,6 +25,9 @@ public class InGameCommandWords {
         commands.put(InGameCommandWord.USE, new UseCommand());
         commands.put(InGameCommandWord.BUY, new BuyCommand());
         commands.put(InGameCommandWord.LEAVE, new LeaveCommand());
+        commands.put(InGameCommandWord.ROLL, new RollCommand());
+        commands.put(InGameCommandWord.HELP, new HelpCommand());
+        commands.put(InGameCommandWord.DROP, new DropCommand());
     }
 
     /**

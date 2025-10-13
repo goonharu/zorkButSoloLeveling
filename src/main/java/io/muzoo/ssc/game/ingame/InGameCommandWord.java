@@ -10,6 +10,9 @@ public enum InGameCommandWord {
     QUIT("quit"),
     BUY("buy"),
     LEAVE("leave"),
+    ROLL("roll"),
+    HELP("help"),
+    DROP("drop"),
     UNKNOWN("?");
 
     private final String commandString;

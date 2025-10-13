@@ -4,6 +4,7 @@ import io.muzoo.ssc.game.items.Item;
 import io.muzoo.ssc.game.items.ItemFactory;
 import io.muzoo.ssc.game.monster.*;
 import io.muzoo.ssc.game.player.Player;
+import io.muzoo.ssc.game.world.DroppedItemManager;
 import io.muzoo.ssc.game.world.GateLootTable;
 import io.muzoo.ssc.game.world.WorldItemManager;
 import io.muzoo.ssc.utils.GameConstants;
@@ -18,6 +19,8 @@ public class GateMap {
     private final WorldItemManager worldItemManager;
     private final GateLootTable lootTable;
     private final AccessController accessController;
+    private final DroppedItemManager droppedItemManager;
+
 
     // progression flags
     private boolean gate3Unlocked = false;
@@ -30,10 +33,13 @@ public class GateMap {
     // dungeon floors
     private final Gate dungeonF1, dungeonF2, dungeonF3, dungeonF4, dungeonF5;
 
+    private final Gate jeju, secretChamber;
+
     public GateMap() {
         worldItemManager = new WorldItemManager();
         lootTable = new GateLootTable();
         this.accessController = new AccessController(this);
+        droppedItemManager = new DroppedItemManager();
 
         // All Gates
         seoul = new Gate("Seoul", "The city, filled with gates and awakened hunters.");
@@ -52,6 +58,10 @@ public class GateMap {
         dungeonF4 = new Gate("Floor 4", "An entrance to the Monarch's throne guarded by its knights");
         dungeonF5 = new Gate("Final Floor", "The floor the Demon Monarch resides.");
 
+        jeju = new Gate("Jeju", "A desolate island shrouded in divine light. The King of Ants awaits.");
+        secretChamber = new Gate("Secret Chamber", "A hidden sanctuary — something powerful rests here...");
+
+
         gates.put("seoul", seoul);
         gates.put("gate1", gate1);
         gates.put("gate2", gate2);
@@ -66,11 +76,15 @@ public class GateMap {
         gates.put("dungeonf3", dungeonF3);
         gates.put("dungeonf4", dungeonF4);
         gates.put("dungeonf5", dungeonF5);
+        gates.put("jeju", jeju);
+        gates.put("secretchamber", secretChamber);
+
 
         // key Mechanics
         rest.requireItem("Simple Key");
         theDoor.requireItem("Curse Key");
         dungeon.requireItem("???");
+        jeju.requireItem("Monarch's Rune Stone");
 
         // Bosses in each Gates
         gate1.setBoss(new WerewolvesLord());
@@ -84,6 +98,7 @@ public class GateMap {
         dungeonF3.setBoss(new Hydra());
         dungeonF4.setBoss(new Knights());
         dungeonF5.setBoss(new DemonKing());
+        jeju.setBoss(new Beru());
 
         // starting map
         link(seoul, "east", gate1, "west");
@@ -104,6 +119,11 @@ public class GateMap {
         link(dungeonF2, "up", dungeonF3, "down");
         link(dungeonF3, "up", dungeonF4, "down");
         link(dungeonF4, "up", dungeonF5, "down");
+
+        // Hidden / special links
+        link(seoul, "north", jeju, "south");
+        link(rest, "up", secretChamber, "down");
+
         // Initialize loot for each gate
         populateGateLoots();
 
@@ -139,6 +159,15 @@ public class GateMap {
         boolean any = false;
 
         for (String direction : from.getAllExits().keySet()) {
+            Gate target = from.getExit(direction);
+
+            if (from.getName().equalsIgnoreCase("Seoul") && target.getName().equalsIgnoreCase("Jeju")) {
+                continue; // hide north to Jeju
+            }
+            if (from.getName().equalsIgnoreCase("Rest Spot") && target.getName().equalsIgnoreCase("Secret Chamber")) {
+                continue; // hide up to Secret Chamber
+            }
+
             if (accessController.checkAccessSilent(from, direction, player)) {
                 sb.append(direction).append(" ");
                 any = true;
@@ -211,13 +240,23 @@ public class GateMap {
         return gates.get(name.toLowerCase());
     }
 
+    public DroppedItemManager getDroppedItemManager() {
+        return droppedItemManager;
+    }
+
+
     /**
      * Prints the available drops for the gate (if any).
      */
     public void printDropsForGate(Gate gate) {
-        String drops = worldItemManager.getItemListString(gate);
-        if (!drops.equals("No items here.")) {
-            System.out.println(GameConstants.LIGHT_PURPLE + "Possible Drops: " + GameConstants.RESET + drops);
+        String loot = worldItemManager.getItemListString(gate);
+        String dropped = droppedItemManager.getDroppedItemList(gate);
+
+        if (!loot.equals("No items here.")) {
+            System.out.println(GameConstants.LIGHT_PURPLE + "Possible Drops: " + GameConstants.RESET + loot);
+        }
+        if (!dropped.equals("No items dropped here.")) {
+            System.out.println(GameConstants.YELLOW + dropped + GameConstants.RESET);
         }
     }
 

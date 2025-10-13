@@ -39,16 +39,14 @@ public class WorldItemManager {
     }
 
     public boolean canTakeItemsFromGate(Gate gate) {
-        // First Seoul Version is allowed.
-        if (gate.getName().equalsIgnoreCase("seoul")) {
+        // First Seoul Version and Secret Chamber is allowed.
+        if (gate.getName().equalsIgnoreCase("seoul") || gate.getName().equalsIgnoreCase("secret chamber")) {
             // for new seoul after gate 3
             if(gate.hasBoss()) {
                 return gate.isBossDefeated();
             }
             return true;
         }
-
-
         // Other gates require boss defeat
         return gate.isBossDefeated();
     }

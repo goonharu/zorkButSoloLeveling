@@ -3,6 +3,8 @@ package io.muzoo.ssc.game.items;
 import io.muzoo.ssc.game.enums.ItemTier;
 import io.muzoo.ssc.game.monster.Monster;
 import io.muzoo.ssc.game.player.Player;
+import io.muzoo.ssc.utils.GameConstants;
+import io.muzoo.ssc.utils.HealthBarDisplay;
 
 public class HealingPotion extends Item {
 
@@ -21,8 +23,14 @@ public class HealingPotion extends Item {
     public void use(Player player, Monster target) {
        int before = player.getHp();
         player.heal(healAmount);
-        System.out.printf("You used %s and restored %d HP (%d → %d).%n",
-                name, healAmount, before, player.getHp());
+        int after = player.getHp();
+        System.out.printf(
+            "%sYou drank %s and restored %d HP!%s%n",
+            GameConstants.GREEN, name, (after - before), GameConstants.RESET
+        );
+
+        // Show the updated HP bar
+        HealthBarDisplay.display("Player", player.getHp(), player.getMaxHp());
     }
 
     @Override

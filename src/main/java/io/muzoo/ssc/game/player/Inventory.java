@@ -48,6 +48,15 @@ public class Inventory {
         return null;
     }
 
+    public Item findByName(String name) {
+        for (Item item : items) {
+            if (item.getName().equalsIgnoreCase(name)) {
+                return item;
+            }
+        }
+        return null;
+    }
+
     public boolean isEmpty() {
         return items.isEmpty();
     }
