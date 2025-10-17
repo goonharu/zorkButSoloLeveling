@@ -10,7 +10,9 @@ public class ItemFactory {
     public static Item createItem(String itemId) {
         if (itemId == null) return null;
 
-        switch (itemId.toLowerCase()) {
+        itemId = itemId.trim().toLowerCase().replaceAll("[^a-z0-9]", "");
+
+        switch (itemId) {
             case "dullblade":
                 return new Sword(
                         "Dull Blade",
@@ -132,6 +134,7 @@ public class ItemFactory {
                         ItemTier.UNCOMMON
                 );
 
+            case "map-v1":
             case "mapv1":
                 return new MapItem(
                         "Map-V1",
@@ -140,6 +143,7 @@ public class ItemFactory {
                         ItemTier.COMMON
                 );
 
+            case "map-v2":
             case "mapv2":
                 return new MapItem(
                         "Map-V2",
@@ -148,6 +152,7 @@ public class ItemFactory {
                         ItemTier.UNCOMMON
                 );
 
+            case "map-v3":
             case "mapv3":
                 return new MapItem(
                         "Map-V3",
@@ -156,6 +161,7 @@ public class ItemFactory {
                         ItemTier.RARE
                 );
 
+            case "monarchsrunestone":
             case "runestone":
                 return new GateKey(
                         "Monarch's Rune Stone",
@@ -163,9 +169,9 @@ public class ItemFactory {
                         ItemTier.LEGENDARY
                 );
 
-            case "???":
+            case "blank":
                 return new GateKey(
-                        "???",
+                        "blank",
                         "A strange key that hums faintly. It might open the Dungeon.",
                         ItemTier.SUPER_RARE
                 );
@@ -186,20 +192,25 @@ public class ItemFactory {
                         ItemTier.UNCOMMON
                 );
 
+            case "10gold":
             case "gold10":
                 return new Gold(10);
 
+            case "50gold":
             case "gold50":
                 return new Gold(50);
 
+            case "100gold":
             case "gold100":
                 return new Gold(100);
 
+            case "500gold":
             case "gold500":
                 return new Gold(500);
 
             default:
-                throw new IllegalArgumentException("Unknown item ID: " + itemId);
+                System.err.println("⚠️ Unknown item ID during load: " + itemId);
+                return null;
         }
     }
 }

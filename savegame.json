@@ -1,0 +1,651 @@
+{
+  "player": {
+    "name": "Hunter",
+    "hp": 140,
+    "maxHp": 140,
+    "atk": 15,
+    "magicDmg": 15,
+    "critRate": 0.0,
+    "critDmg": 0.0,
+    "gold": 9800,
+    "inDungeon": false,
+    "inventory": {
+      "items": [
+        {
+          "physicalDamage": 10,
+          "magicDamage": 0,
+          "elementType": "NEUTRAL",
+          "critRate": 0.0,
+          "critDamage": 0.0,
+          "stunChance": 0.0,
+          "name": "Dull Blade",
+          "description": "A worn-out sword that still cuts true. +10 Physical Neutral Damage.",
+          "tier": "COMMON"
+        },
+        {
+          "stageToUnlock": 1,
+          "name": "Map-V1",
+          "description": "A parchment that reveals nearby Gates.",
+          "tier": "COMMON"
+        },
+        {
+          "physicalDamage": 25,
+          "magicDamage": 0,
+          "elementType": "FIRE",
+          "critRate": 0.0,
+          "critDamage": 0.0,
+          "stunChance": 0.0,
+          "name": "Demonic Fire Sword",
+          "description": "A blade engulfed in flames. +25 Physical Fire Damage.",
+          "tier": "RARE"
+        },
+        {
+          "physicalDamage": 0,
+          "magicDamage": 25,
+          "elementType": "ELECTRIC",
+          "critRate": 0.0,
+          "critDamage": 0.0,
+          "stunChance": 0.0,
+          "name": "Lightning Wand",
+          "description": "A wand crackling with electric energy. +25 Magic Lightning Damage.",
+          "tier": "RARE"
+        },
+        {
+          "healAmount": 50,
+          "name": "Healing Potion",
+          "description": "Restores 50 HP.",
+          "tier": "UNCOMMON"
+        },
+        {
+          "stageToUnlock": 2,
+          "name": "Map-V2",
+          "description": "A parchment that reveals nearby Gates.",
+          "tier": "UNCOMMON"
+        },
+        {
+          "stageToUnlock": 3,
+          "name": "Map-V3",
+          "description": "A parchment that reveals nearby Gates.",
+          "tier": "RARE"
+        },
+        {
+          "name": "blank",
+          "description": "A strange key that hums faintly. It might open the Dungeon.",
+          "tier": "SUPER_RARE"
+        },
+        {
+          "physicalDamage": 450,
+          "magicDamage": 450,
+          "elementType": "DARK",
+          "critRate": 70.0,
+          "critDamage": 100.0,
+          "stunChance": 90.0,
+          "name": "Kamish\u0027s Wrath",
+          "description": "A blade forged from the bones of the first dragon, wreathed in eternal darkness.(90% Stun Chance)",
+          "tier": "IMMORTAL"
+        }
+      ]
+    }
+  },
+  "gateMap": {
+    "gates": {
+      "secretchamber": {
+        "name": "Secret Chamber",
+        "description": "A hidden sanctuary — something powerful rests here...",
+        "isLocked": false,
+        "bossDefeated": false,
+        "bossAnnounced": false
+      },
+      "restspot": {
+        "name": "Rest Spot",
+        "description": "A safe zone where you can heal and reload.",
+        "requiredItemId": "Simple Key",
+        "isLocked": false,
+        "bossDefeated": false,
+        "bossAnnounced": false
+      },
+      "redgate": {
+        "name": "Red Gate",
+        "description": "A Gate filled with chaos",
+        "isLocked": false,
+        "boss": {
+          "name": "Baruka",
+          "hp": 1000,
+          "maxHp": 1000,
+          "atk": 60,
+          "elementType": "ELECTRIC",
+          "hasRoared": false,
+          "rewardHp": 50,
+          "rewardAtk": 0,
+          "rewardMagic": 10
+        },
+        "bossDefeated": false,
+        "bossAnnounced": false
+      },
+      "dungeon": {
+        "name": "Dungeon",
+        "description": "An area specific for Heroes who want to kill the Demon King and Ascend to the other side. Warning You cannot leave the dungeon.",
+        "requiredItemId": "???",
+        "isLocked": true,
+        "bossDefeated": false,
+        "bossAnnounced": false
+      },
+      "seoul": {
+        "name": "Seoul",
+        "description": "The city, filled with gates and awakened hunters.",
+        "isLocked": false,
+        "bossDefeated": false,
+        "bossAnnounced": false
+      },
+      "gate4": {
+        "name": "Gate 4",
+        "description": "⚔ You step into the radiant halls of the Orc Lord. Light blazes, and your shadow trembles...",
+        "isLocked": false,
+        "boss": {
+          "name": "Orc Lord",
+          "hp": 800,
+          "maxHp": 800,
+          "atk": 60,
+          "elementType": "LIGHT",
+          "hasRoared": false,
+          "rewardHp": 50,
+          "rewardAtk": 0,
+          "rewardMagic": 10
+        },
+        "bossDefeated": false,
+        "bossAnnounced": false
+      },
+      "dungeonf4": {
+        "name": "Floor 4",
+        "description": "An entrance to the Monarch\u0027s throne guarded by its knights",
+        "isLocked": false,
+        "boss": {
+          "name": "Knights",
+          "hp": 2300,
+          "maxHp": 2300,
+          "atk": 120,
+          "elementType": "LIGHT",
+          "hasRoared": false,
+          "rewardHp": 150,
+          "rewardAtk": 30,
+          "rewardMagic": 30
+        },
+        "bossDefeated": false,
+        "bossAnnounced": false
+      },
+      "gate3": {
+        "name": "Gate 3",
+        "description": "A colder, darker gate with a Great Serpent.",
+        "isLocked": false,
+        "boss": {
+          "name": "Giant Serpent",
+          "hp": 250,
+          "maxHp": 250,
+          "atk": 20,
+          "elementType": "WATER",
+          "hasRoared": false,
+          "rewardHp": 30,
+          "rewardAtk": 5,
+          "rewardMagic": 0
+        },
+        "bossDefeated": false,
+        "bossAnnounced": false
+      },
+      "dungeonf5": {
+        "name": "Final Floor",
+        "description": "The floor the Demon Monarch resides.",
+        "isLocked": false,
+        "boss": {
+          "name": "Demon King",
+          "hp": 3500,
+          "maxHp": 3500,
+          "atk": 150,
+          "elementType": "DARK",
+          "hasRoared": false,
+          "rewardHp": 250,
+          "rewardAtk": 75,
+          "rewardMagic": 45
+        },
+        "bossDefeated": false,
+        "bossAnnounced": false
+      },
+      "thedoor": {
+        "name": "The Door",
+        "description": "A mysterious door with a Knight guarding its throne.",
+        "requiredItemId": "Curse Key",
+        "isLocked": true,
+        "boss": {
+          "name": "Igris",
+          "hp": 500,
+          "maxHp": 500,
+          "atk": 50,
+          "elementType": "DARK",
+          "hasRoared": false,
+          "rewardHp": 100,
+          "rewardAtk": 20,
+          "rewardMagic": 20
+        },
+        "bossDefeated": false,
+        "bossAnnounced": false
+      },
+      "jeju": {
+        "name": "Jeju",
+        "description": "A desolate island shrouded in divine light. The King of Ants awaits.",
+        "requiredItemId": "Monarch\u0027s Rune Stone",
+        "isLocked": true,
+        "boss": {
+          "name": "Beru",
+          "hp": 300000,
+          "maxHp": 300000,
+          "atk": 150,
+          "elementType": "LIGHT",
+          "hasRoared": false,
+          "rewardHp": 0,
+          "rewardAtk": 0,
+          "rewardMagic": 0
+        },
+        "bossDefeated": false,
+        "bossAnnounced": false
+      },
+      "dungeonf1": {
+        "name": "Floor 1",
+        "description": "The entrance of the dungeon guarded by 3 headed mythical creature",
+        "isLocked": false,
+        "boss": {
+          "name": "Ceberus",
+          "hp": 1200,
+          "maxHp": 1200,
+          "atk": 60,
+          "elementType": "FIRE",
+          "hasRoared": false,
+          "rewardHp": 100,
+          "rewardAtk": 20,
+          "rewardMagic": 20
+        },
+        "bossDefeated": false,
+        "bossAnnounced": false
+      },
+      "gate2": {
+        "name": "Gate 2",
+        "description": "A hot riot place filled with Goblins",
+        "isLocked": false,
+        "boss": {
+          "name": "Goblin Lord",
+          "hp": 0,
+          "maxHp": 250,
+          "atk": 20,
+          "elementType": "ELECTRIC",
+          "hasRoared": true,
+          "rewardHp": 30,
+          "rewardAtk": 0,
+          "rewardMagic": 5
+        },
+        "bossDefeated": true,
+        "bossAnnounced": true
+      },
+      "dungeonf2": {
+        "name": "Floor 2",
+        "description": "A deserted snow field protected by fierce Ice Dragons",
+        "isLocked": false,
+        "boss": {
+          "name": "Velzard",
+          "hp": 1500,
+          "maxHp": 1500,
+          "atk": 80,
+          "elementType": "WATER",
+          "hasRoared": false,
+          "rewardHp": 100,
+          "rewardAtk": 20,
+          "rewardMagic": 20
+        },
+        "bossDefeated": false,
+        "bossAnnounced": false
+      },
+      "gate1": {
+        "name": "Gate 1",
+        "description": "A Rank-D Gate pulsating with low-level Werewolves ",
+        "isLocked": false,
+        "boss": {
+          "name": "Werewolves Lord",
+          "hp": 0,
+          "maxHp": 100,
+          "atk": 10,
+          "elementType": "FIRE",
+          "hasRoared": true,
+          "rewardHp": 10,
+          "rewardAtk": 5,
+          "rewardMagic": 0
+        },
+        "bossDefeated": true,
+        "bossAnnounced": true
+      },
+      "dungeonf3": {
+        "name": "Floor 3",
+        "description": "A vast castle room with a multiple headed immortal creature",
+        "isLocked": false,
+        "boss": {
+          "name": "Hydra",
+          "hp": 1800,
+          "maxHp": 1800,
+          "atk": 80,
+          "elementType": "DARK",
+          "hasRoared": false,
+          "rewardHp": 120,
+          "rewardAtk": 25,
+          "rewardMagic": 25
+        },
+        "bossDefeated": false,
+        "bossAnnounced": false
+      }
+    },
+    "gate3Unlocked": true,
+    "finalAreaUnlocked": true,
+    "simpleKeyUsed": false,
+    "curseKeyUsed": false,
+    "dungeonKeyUsed": false,
+    "runeStoneUsed": false,
+    "psychoHunterSpawned": false,
+    "startingGate": {
+      "name": "Seoul",
+      "description": "The city, filled with gates and awakened hunters.",
+      "isLocked": false,
+      "bossDefeated": false,
+      "bossAnnounced": false
+    },
+    "seoul": {
+      "name": "Seoul",
+      "description": "The city, filled with gates and awakened hunters.",
+      "isLocked": false,
+      "bossDefeated": false,
+      "bossAnnounced": false
+    },
+    "gate1": {
+      "name": "Gate 1",
+      "description": "A Rank-D Gate pulsating with low-level Werewolves ",
+      "isLocked": false,
+      "boss": {
+        "name": "Werewolves Lord",
+        "hp": 0,
+        "maxHp": 100,
+        "atk": 10,
+        "elementType": "FIRE",
+        "hasRoared": true,
+        "rewardHp": 10,
+        "rewardAtk": 5,
+        "rewardMagic": 0
+      },
+      "bossDefeated": true,
+      "bossAnnounced": true
+    },
+    "gate2": {
+      "name": "Gate 2",
+      "description": "A hot riot place filled with Goblins",
+      "isLocked": false,
+      "boss": {
+        "name": "Goblin Lord",
+        "hp": 0,
+        "maxHp": 250,
+        "atk": 20,
+        "elementType": "ELECTRIC",
+        "hasRoared": true,
+        "rewardHp": 30,
+        "rewardAtk": 0,
+        "rewardMagic": 5
+      },
+      "bossDefeated": true,
+      "bossAnnounced": true
+    },
+    "gate3": {
+      "name": "Gate 3",
+      "description": "A colder, darker gate with a Great Serpent.",
+      "isLocked": false,
+      "boss": {
+        "name": "Giant Serpent",
+        "hp": 250,
+        "maxHp": 250,
+        "atk": 20,
+        "elementType": "WATER",
+        "hasRoared": false,
+        "rewardHp": 30,
+        "rewardAtk": 5,
+        "rewardMagic": 0
+      },
+      "bossDefeated": false,
+      "bossAnnounced": false
+    },
+    "rest": {
+      "name": "Rest Spot",
+      "description": "A safe zone where you can heal and reload.",
+      "requiredItemId": "Simple Key",
+      "isLocked": false,
+      "bossDefeated": false,
+      "bossAnnounced": false
+    },
+    "theDoor": {
+      "name": "The Door",
+      "description": "A mysterious door with a Knight guarding its throne.",
+      "requiredItemId": "Curse Key",
+      "isLocked": true,
+      "boss": {
+        "name": "Igris",
+        "hp": 500,
+        "maxHp": 500,
+        "atk": 50,
+        "elementType": "DARK",
+        "hasRoared": false,
+        "rewardHp": 100,
+        "rewardAtk": 20,
+        "rewardMagic": 20
+      },
+      "bossDefeated": false,
+      "bossAnnounced": false
+    },
+    "gate4": {
+      "name": "Gate 4",
+      "description": "⚔ You step into the radiant halls of the Orc Lord. Light blazes, and your shadow trembles...",
+      "isLocked": false,
+      "boss": {
+        "name": "Orc Lord",
+        "hp": 800,
+        "maxHp": 800,
+        "atk": 60,
+        "elementType": "LIGHT",
+        "hasRoared": false,
+        "rewardHp": 50,
+        "rewardAtk": 0,
+        "rewardMagic": 10
+      },
+      "bossDefeated": false,
+      "bossAnnounced": false
+    },
+    "redGate": {
+      "name": "Red Gate",
+      "description": "A Gate filled with chaos",
+      "isLocked": false,
+      "boss": {
+        "name": "Baruka",
+        "hp": 1000,
+        "maxHp": 1000,
+        "atk": 60,
+        "elementType": "ELECTRIC",
+        "hasRoared": false,
+        "rewardHp": 50,
+        "rewardAtk": 0,
+        "rewardMagic": 10
+      },
+      "bossDefeated": false,
+      "bossAnnounced": false
+    },
+    "dungeon": {
+      "name": "Dungeon",
+      "description": "An area specific for Heroes who want to kill the Demon King and Ascend to the other side. Warning You cannot leave the dungeon.",
+      "requiredItemId": "???",
+      "isLocked": true,
+      "bossDefeated": false,
+      "bossAnnounced": false
+    },
+    "dungeonF1": {
+      "name": "Floor 1",
+      "description": "The entrance of the dungeon guarded by 3 headed mythical creature",
+      "isLocked": false,
+      "boss": {
+        "name": "Ceberus",
+        "hp": 1200,
+        "maxHp": 1200,
+        "atk": 60,
+        "elementType": "FIRE",
+        "hasRoared": false,
+        "rewardHp": 100,
+        "rewardAtk": 20,
+        "rewardMagic": 20
+      },
+      "bossDefeated": false,
+      "bossAnnounced": false
+    },
+    "dungeonF2": {
+      "name": "Floor 2",
+      "description": "A deserted snow field protected by fierce Ice Dragons",
+      "isLocked": false,
+      "boss": {
+        "name": "Velzard",
+        "hp": 1500,
+        "maxHp": 1500,
+        "atk": 80,
+        "elementType": "WATER",
+        "hasRoared": false,
+        "rewardHp": 100,
+        "rewardAtk": 20,
+        "rewardMagic": 20
+      },
+      "bossDefeated": false,
+      "bossAnnounced": false
+    },
+    "dungeonF3": {
+      "name": "Floor 3",
+      "description": "A vast castle room with a multiple headed immortal creature",
+      "isLocked": false,
+      "boss": {
+        "name": "Hydra",
+        "hp": 1800,
+        "maxHp": 1800,
+        "atk": 80,
+        "elementType": "DARK",
+        "hasRoared": false,
+        "rewardHp": 120,
+        "rewardAtk": 25,
+        "rewardMagic": 25
+      },
+      "bossDefeated": false,
+      "bossAnnounced": false
+    },
+    "dungeonF4": {
+      "name": "Floor 4",
+      "description": "An entrance to the Monarch\u0027s throne guarded by its knights",
+      "isLocked": false,
+      "boss": {
+        "name": "Knights",
+        "hp": 2300,
+        "maxHp": 2300,
+        "atk": 120,
+        "elementType": "LIGHT",
+        "hasRoared": false,
+        "rewardHp": 150,
+        "rewardAtk": 30,
+        "rewardMagic": 30
+      },
+      "bossDefeated": false,
+      "bossAnnounced": false
+    },
+    "dungeonF5": {
+      "name": "Final Floor",
+      "description": "The floor the Demon Monarch resides.",
+      "isLocked": false,
+      "boss": {
+        "name": "Demon King",
+        "hp": 3500,
+        "maxHp": 3500,
+        "atk": 150,
+        "elementType": "DARK",
+        "hasRoared": false,
+        "rewardHp": 250,
+        "rewardAtk": 75,
+        "rewardMagic": 45
+      },
+      "bossDefeated": false,
+      "bossAnnounced": false
+    },
+    "jeju": {
+      "name": "Jeju",
+      "description": "A desolate island shrouded in divine light. The King of Ants awaits.",
+      "requiredItemId": "Monarch\u0027s Rune Stone",
+      "isLocked": true,
+      "boss": {
+        "name": "Beru",
+        "hp": 300000,
+        "maxHp": 300000,
+        "atk": 150,
+        "elementType": "LIGHT",
+        "hasRoared": false,
+        "rewardHp": 0,
+        "rewardAtk": 0,
+        "rewardMagic": 0
+      },
+      "bossDefeated": false,
+      "bossAnnounced": false
+    },
+    "secretChamber": {
+      "name": "Secret Chamber",
+      "description": "A hidden sanctuary — something powerful rests here...",
+      "isLocked": false,
+      "bossDefeated": false,
+      "bossAnnounced": false
+    }
+  },
+  "shopService": {
+    "priceTable": {
+      "Healing Potion": 10,
+      "Demon King\u0027s Long Sword": 5000
+    }
+  },
+  "droppedItems": {},
+  "unclaimedLoots": {
+    "gate4": [
+      "orbofavarice",
+      "50gold",
+      "healingpotion"
+    ],
+    "gate3": [
+      "venomfang",
+      "10gold",
+      "healingpotion"
+    ],
+    "floor1": [
+      "500gold"
+    ],
+    "floor2": [
+      "dragonstrident",
+      "500gold"
+    ],
+    "floor3": [
+      "500gold"
+    ],
+    "thedoor": [
+      "knightkiller",
+      "100gold",
+      "healingpotion"
+    ],
+    "floor4": [
+      "bluemonsoon",
+      "500gold"
+    ],
+    "redgate": [
+      "barukasgrimoire",
+      "50gold",
+      "healingpotion"
+    ],
+    "dungeon": [
+      "monarchsrunestone"
+    ]
+  },
+  "currentGateName": "Rest Spot"
+}

@@ -22,8 +22,9 @@ public class PlayManager {
     private Gate currentGate;
     private Player player;
     private int mapStage = 0;
-    private final RestSpotService restSpotService;
+    private transient RestSpotService restSpotService;
     private final AscensionSequence ascensionSequence;
+    public static PlayManager activeInstance;
 
     public PlayManager(String mapName) {
         this.mapName = mapName;
@@ -36,8 +37,21 @@ public class PlayManager {
         this.ascensionSequence = new AscensionSequence(this);
     }
 
+    public PlayManager(GateMap loadedMap) {
+        this.mapName = "Loaded Save";
+        this.parser = new InGameParser();
+        this.commandWords = new InGameCommandWords();
+        this.gateMap = loadedMap;  // use the map from save file
+        this.currentGate = loadedMap.getStartingGate();
+        this.player = new Player("Hunter"); // placeholder, will be replaced by save data
+        this.restSpotService = new RestSpotService();
+        this.ascensionSequence = new AscensionSequence(this);
+    }
+
+
     public void start() {
         RollCommand.resetGacha();
+        activeInstance = this;
         printMissionHeader();
         printStoryIntro("/story_intro.txt");
         System.out.println("\n" + GameConstants.LIGHT_PURPLE + "Your mission begins now. Type 'help' or 'map' to begin." + GameConstants.RESET);
@@ -184,5 +198,14 @@ public class PlayManager {
         setCurrentGate(respawnGate);
         enterGate(respawnGate);
     }
+
+    public void setPlayer(Player player) {
+        this.player = player;
+    }
+
+    public void setRestSpotService(RestSpotService restSpotService) {
+         this.restSpotService = (restSpotService != null) ? restSpotService : new RestSpotService();
+    }
+
 }
 

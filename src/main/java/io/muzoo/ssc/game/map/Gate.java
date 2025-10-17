@@ -8,7 +8,7 @@ import java.util.Map;
 public class Gate {
     private final String name;
     private final String description;
-    private final Map<String, Gate> exits;
+    private transient Map<String, Gate> exits;
 
     // Key Mechanics
     private String requiredItemId = null;
@@ -26,10 +26,16 @@ public class Gate {
     }
 
     public void setExit(String direction, Gate neighbor) {
+        if (exits == null) {
+            exits = new HashMap<>();
+        }
         exits.put(direction.toLowerCase(), neighbor);
     }
 
     public Map<String, Gate> getAllExits() {
+        if (exits == null) {
+            exits = new HashMap<>();
+        }
         return exits;
     }
 

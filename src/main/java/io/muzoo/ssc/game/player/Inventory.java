@@ -1,6 +1,7 @@
 package io.muzoo.ssc.game.player;
 
 import io.muzoo.ssc.game.items.Item;
+import io.muzoo.ssc.game.items.ItemFactory;
 import io.muzoo.ssc.game.items.Weapon;
 
 import java.util.List;
@@ -8,7 +9,7 @@ import java.util.ArrayList;
 
 public class Inventory {
 
-    private final List<Item> items = new ArrayList<>();
+    private List<Item> items = new ArrayList<>();
 
     public void addItem(Item item) {
         items.add(item);
@@ -64,4 +65,21 @@ public class Inventory {
     public List<Item> getItems() {
         return items;
     }
+
+    public void restoreItems() {
+        if (items == null || items.isEmpty()) return;
+
+        List<Item> rebuilt = new ArrayList<>();
+        for (Item item : items) {
+            if (item == null || item.getName() == null) continue;
+            Item recreated = ItemFactory.createItem(item.getName().toLowerCase().replaceAll("[^a-z0-9]", ""));
+            if (recreated != null) {
+                rebuilt.add(recreated);
+            } else {
+                System.out.println("⚠️ Unknown inventory item: " + item.getName());
+            }
+        }
+        items = rebuilt;
+    }
+
 }

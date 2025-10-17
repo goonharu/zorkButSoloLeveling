@@ -6,8 +6,6 @@ import io.muzoo.ssc.game.player.Player;
 
 public class GateKey extends Item {
 
-    protected String name;
-
     public GateKey(String name, String description, ItemTier tier) {
         super(name, description, tier);
 

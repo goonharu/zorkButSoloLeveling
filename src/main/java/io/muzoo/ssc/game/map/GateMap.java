@@ -1,14 +1,12 @@
 package io.muzoo.ssc.game.map;
 
 import io.muzoo.ssc.game.items.Item;
-import io.muzoo.ssc.game.items.ItemFactory;
 import io.muzoo.ssc.game.monster.*;
 import io.muzoo.ssc.game.player.Player;
 import io.muzoo.ssc.game.world.DroppedItemManager;
 import io.muzoo.ssc.game.world.GateLootTable;
 import io.muzoo.ssc.game.world.WorldItemManager;
 import io.muzoo.ssc.utils.GameConstants;
-
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -16,16 +14,19 @@ import java.util.Map;
 public class GateMap {
 
     private final Map<String, Gate> gates = new HashMap<>();
-    private final WorldItemManager worldItemManager;
-    private final GateLootTable lootTable;
-    private final AccessController accessController;
-    private final DroppedItemManager droppedItemManager;
-
+    private transient WorldItemManager worldItemManager;
+    private transient GateLootTable lootTable;
+    private transient AccessController accessController;
+    private transient DroppedItemManager droppedItemManager;
 
     // progression flags
     private boolean gate3Unlocked = false;
     private boolean finalAreaUnlocked = false;
     private boolean simpleKeyUsed = false;
+    private boolean curseKeyUsed = false;
+    private boolean dungeonKeyUsed = false;
+    private boolean runeStoneUsed = false;
+    private boolean psychoHunterSpawned = false;
 
     private final Gate startingGate;
 
@@ -66,8 +67,8 @@ public class GateMap {
         gates.put("gate1", gate1);
         gates.put("gate2", gate2);
         gates.put("gate3", gate3);
-        gates.put("rest", rest);
-        gates.put("door", theDoor);
+        gates.put("restspot", rest);
+        gates.put("thedoor", theDoor);
         gates.put("gate4", gate4);
         gates.put("redgate", redGate);
         gates.put("dungeon", dungeon);
@@ -83,7 +84,7 @@ public class GateMap {
         // key Mechanics
         rest.requireItem("Simple Key");
         theDoor.requireItem("Curse Key");
-        dungeon.requireItem("???");
+        dungeon.requireItem("blank");
         jeju.requireItem("Monarch's Rune Stone");
 
         // Bosses in each Gates
@@ -100,29 +101,7 @@ public class GateMap {
         dungeonF5.setBoss(new DemonKing());
         jeju.setBoss(new Beru());
 
-        // starting map
-        link(seoul, "east", gate1, "west");
-        link(gate1, "south", gate2, "north");
-        link(gate2, "east", rest, "west");
-
-        // locked connections (added later)
-        link(gate2, "west", gate3, "east");
-        link(gate3, "north", seoul, "south");
-        link(rest, "south", theDoor, "north");
-        link(seoul, "west", gate4, "east");
-        link(gate4, "south", redGate, "north");
-        link(gate3, "south", dungeon, "north");
-
-        // dungeon floors
-        link(dungeon, "up", dungeonF1, "down");
-        link(dungeonF1, "up", dungeonF2, "down");
-        link(dungeonF2, "up", dungeonF3, "down");
-        link(dungeonF3, "up", dungeonF4, "down");
-        link(dungeonF4, "up", dungeonF5, "down");
-
-        // Hidden / special links
-        link(seoul, "north", jeju, "south");
-        link(rest, "up", secretChamber, "down");
+        linkWorld();
 
         // Initialize loot for each gate
         populateGateLoots();
@@ -134,6 +113,10 @@ public class GateMap {
     private void link(Gate a, String dirA, Gate b, String dirB) {
         a.setExit(dirA, b);
         b.setExit(dirB, a);
+    }
+
+    public Map<String, Gate> getAllGates() {
+        return gates;
     }
 
     /**
@@ -169,7 +152,7 @@ public class GateMap {
             }
 
             if (accessController.checkAccessSilent(from, direction, player)) {
-                sb.append(direction).append(" ");
+                sb.append(direction).append(", ");
                 any = true;
             }
         }
@@ -186,11 +169,28 @@ public class GateMap {
 
     /** Spawn Psycho Hunter in Seoul after Giant Serpent is defeated. */
     public void spawnPsychoHunterInSeoul() {
+        Gate seoulGate = getGate("seoul");
+        if (seoulGate == null) {
+            System.out.println("⚠️ Could not spawn Psycho Hunter — Seoul gate missing.");
+            return;
+        }
+
+        Monster existingBoss = seoulGate.getBoss();
+        if (existingBoss != null && existingBoss.getName().equalsIgnoreCase("Psycho Hunter")) {
+            // Boss already exists, don't respawn
+            System.out.println("🧠 Debug: Psycho Hunter already in Seoul (preserved state)");
+            return;
+        }
+
         // reset/assign boss state on Seoul
-        seoul.setBoss(new PsychoHunter());
-        seoul.setBossDefeated(false);
-        seoul.setBossAnnounced(false);
+        seoulGate.setBoss(new PsychoHunter());
+        seoulGate.setBossDefeated(false);
+        seoulGate.setBossAnnounced(false);
+        psychoHunterSpawned = true;
         System.out.println("A sinister presence emerges back in Seoul...");
+
+         // Debug line
+        System.out.println("🧠 Debug: Psycho Hunter boss set on gate = " + seoulGate.getName());
     }
 
     // After clearing Gate 2
@@ -228,7 +228,15 @@ public class GateMap {
         return lootTable;
     }
 
-    public boolean isSimpleKeyUsed() {
+    public boolean isPsychoHunterSpawned() {
+        return psychoHunterSpawned;
+    }
+
+    public void setPsychoHunterSpawned(boolean spawned) {
+        this.psychoHunterSpawned = spawned;
+    }
+
+    public boolean simpleKeyUsed() {
         return simpleKeyUsed;
     }
 
@@ -236,8 +244,34 @@ public class GateMap {
         this.simpleKeyUsed = used;
     }
 
+    public boolean curseKeyUsed() {
+        return curseKeyUsed;
+    }
+
+    public void setCurseKeyUsed(boolean used) {
+        this.curseKeyUsed = used;
+    }
+
+    public boolean dungeonKeyUsed() {
+        return dungeonKeyUsed;
+    }
+
+    public void setDungeonKeyUsed(boolean used) {
+        this.dungeonKeyUsed = used;
+    }
+
+    public boolean runeStoneused() {
+        return runeStoneUsed;
+    }
+
+    public void setRuneStoneUsed(boolean used) {
+        this.runeStoneUsed = used;
+    }
+
     public Gate getGate(String name) {
-        return gates.get(name.toLowerCase());
+        if (name == null) return null;
+        String key = name.toLowerCase().replaceAll("[^a-z0-9]", "");
+        return gates.get(key);
     }
 
     public DroppedItemManager getDroppedItemManager() {
@@ -282,4 +316,99 @@ public class GateMap {
             "The dungeon trembles... Its guardians rise once again." +
             GameConstants.RESET);
     }
+
+    public void initTransientFields() {
+        this.worldItemManager = new WorldItemManager();
+        this.lootTable = new GateLootTable();
+        this.accessController = new AccessController(this);
+        this.droppedItemManager = new DroppedItemManager();
+
+
+        // rebind references
+        Gate seoul = getGate("seoul");
+        Gate gate1 = getGate("gate1");
+        Gate gate2 = getGate("gate2");
+        Gate gate3 = getGate("gate3");
+        Gate rest = getGate("restspot");
+        Gate theDoor = getGate("thedoor");
+        Gate gate4 = getGate("gate4");
+        Gate redGate = getGate("redgate");
+        Gate dungeon = getGate("dungeon");
+        Gate dungeonF1 = getGate("dungeonf1");
+        Gate dungeonF2 = getGate("dungeonf2");
+        Gate dungeonF3 = getGate("dungeonf3");
+        Gate dungeonF4 = getGate("dungeonf4");
+        Gate dungeonF5 = getGate("dungeonf5");
+        Gate jeju = getGate("jeju");
+        Gate secretChamber = getGate("secretchamber");
+
+        relinkWorld(seoul, gate1, gate2, gate3, rest, theDoor,
+                gate4, redGate, dungeon,
+                dungeonF1, dungeonF2, dungeonF3, dungeonF4, dungeonF5,
+                jeju, secretChamber);
+
+        if (psychoHunterSpawned) {
+            spawnPsychoHunterInSeoul();
+        }
+    }
+
+    private void linkWorld() {
+        // starting map
+        link(seoul, "east", gate1, "west");
+        link(gate1, "south", gate2, "north");
+        link(gate2, "east", rest, "west");
+
+        // locked connections (added later)
+        link(gate2, "west", gate3, "east");
+        link(gate3, "north", seoul, "south");
+        link(rest, "south", theDoor, "north");
+        link(seoul, "west", gate4, "east");
+        link(gate4, "south", redGate, "north");
+        link(gate3, "south", dungeon, "north");
+
+        // dungeon floors
+        link(dungeon, "up", dungeonF1, "down");
+        link(dungeonF1, "up", dungeonF2, "down");
+        link(dungeonF2, "up", dungeonF3, "down");
+        link(dungeonF3, "up", dungeonF4, "down");
+        link(dungeonF4, "up", dungeonF5, "down");
+
+        // Hidden / special links
+        link(seoul, "north", jeju, "south");
+        link(rest, "up", secretChamber, "down");
+    }
+
+    private void relinkWorld(
+        Gate seoul, Gate gate1, Gate gate2, Gate gate3, Gate rest, Gate theDoor,
+        Gate gate4, Gate redGate, Gate dungeon,
+        Gate dungeonF1, Gate dungeonF2, Gate dungeonF3, Gate dungeonF4, Gate dungeonF5,
+        Gate jeju, Gate secretChamber) {
+
+        if (seoul == null || gate1 == null || gate2 == null) return;
+
+        link(seoul, "east", gate1, "west");
+        link(gate1, "south", gate2, "north");
+        link(gate2, "east", rest, "west");
+
+        // locked connections (added later)
+        link(gate2, "west", gate3, "east");
+        link(gate3, "north", seoul, "south");
+        link(rest, "south", theDoor, "north");
+        link(seoul, "west", gate4, "east");
+        link(gate4, "south", redGate, "north");
+        link(gate3, "south", dungeon, "north");
+
+        // dungeon floors
+        link(dungeon, "up", dungeonF1, "down");
+        link(dungeonF1, "up", dungeonF2, "down");
+        link(dungeonF2, "up", dungeonF3, "down");
+        link(dungeonF3, "up", dungeonF4, "down");
+        link(dungeonF4, "up", dungeonF5, "down");
+
+        // Hidden / special links
+        link(seoul, "north", jeju, "south");
+        link(rest, "up", secretChamber, "down");
+
+    }
+
 }

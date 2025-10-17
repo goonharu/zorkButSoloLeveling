@@ -2,6 +2,7 @@ package io.muzoo.ssc.game.ingame.commands;
 
 import io.muzoo.ssc.Main;
 import io.muzoo.ssc.game.PlayManager;
+import io.muzoo.ssc.game.TrueEndingSequence;
 import io.muzoo.ssc.game.ingame.InGameCommand;
 import io.muzoo.ssc.game.items.Weapon;
 import io.muzoo.ssc.game.map.Gate;
@@ -107,6 +108,11 @@ public class AttackWithCommand extends GameCommand {
 
             if ("demon king".equalsIgnoreCase(boss.getName())) {
                 playManager.getAscensionSequence().trigger(new BufferedReader(new InputStreamReader(System.in)));
+                return false;
+            }
+
+            if ("beru".equalsIgnoreCase(boss.getName())) {
+                new TrueEndingSequence(playManager).trigger();
                 return false;
             }
 

@@ -9,7 +9,7 @@ import java.util.Arrays;
 public class RollCommand extends GameCommand {
 
     private static final double DROP_RATE = 0.1;
-    private static final int PITY_LIMIT = 180;
+    private static final int PITY_LIMIT = 1000;
     private static int rollCount = 0;
     private static boolean obtained = false;
 

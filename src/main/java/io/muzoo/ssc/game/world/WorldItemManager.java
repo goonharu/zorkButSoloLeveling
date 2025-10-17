@@ -5,10 +5,11 @@ import io.muzoo.ssc.game.items.ItemFactory;
 import io.muzoo.ssc.game.map.Gate;
 
 import java.util.*;
+import java.util.stream.Collectors;
 
 public class WorldItemManager {
 
-    private final Map<Gate, List<Item>> gateItems = new HashMap<>();
+    private transient Map<Gate, List<Item>> gateItems = new HashMap<>();
 
     public void addItemToGate(Gate gate, Item item) {
         gateItems.computeIfAbsent(gate, k -> new ArrayList<>()).add(item);
@@ -69,4 +70,45 @@ public class WorldItemManager {
          }
        }
     }
+
+    public Map<String, List<String>> getUnclaimedLootsIds() {
+        Map<String, List<String>> serialized = new HashMap<>();
+        for (Map.Entry<Gate, List<Item>> entry : gateItems.entrySet()) {
+            String gateKey = norm(entry.getKey().getName());
+            List<String> ids = entry.getValue().stream()
+                    .map(this::toId)
+                    .collect(Collectors.toList());
+            serialized.put(gateKey, ids);
+        }
+        return serialized;
+    }
+
+    public void loadUnclaimedLootsFromIds(Map<String, List<String>> map, Map<String, Gate> gateRegistry) {
+        gateItems.clear();
+        if (map == null || gateRegistry == null) return;
+
+        for (Map.Entry<String, List<String>> entry : map.entrySet()) {
+            String normName = norm(entry.getKey());
+            Gate gate = gateRegistry.get(normName);
+            if (gate == null) continue;
+
+            List<Item> rebuilt = new ArrayList<>();
+            for (String id : entry.getValue()) {
+                try {
+                    Item item = ItemFactory.createItem(id.toLowerCase());
+                    rebuilt.add(item);
+                } catch (Exception e) {
+                    System.err.println("Unknown unclaimed loot id: " + id);
+                }
+            }
+            if (!rebuilt.isEmpty()) {
+                gateItems.put(gate, rebuilt);
+            }
+        }
+    }
+
+    private String toId(Item item) {
+        return norm(item.getName());
+    }
 }
+

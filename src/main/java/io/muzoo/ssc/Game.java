@@ -1,9 +1,12 @@
 package io.muzoo.ssc;
 
+import io.muzoo.ssc.game.rest.RestSpotService;
 import io.muzoo.ssc.parser.Command;
 import io.muzoo.ssc.parser.CommandWord;
 import io.muzoo.ssc.game.PlayManager;
 import io.muzoo.ssc.parser.Parser;
+import io.muzoo.ssc.save.GameSave;
+import io.muzoo.ssc.save.SaveLoadService;
 import io.muzoo.ssc.ui.IntroScreen;
 
 public class Game {
@@ -43,6 +46,14 @@ public class Game {
                 handlePlay(command);
                 break;
 
+            case SAVE:
+                handleSave();
+                break;
+
+            case LOAD:
+                handleLoad();
+                break;
+
             case HELP:
                 parser.showCommands();
                 break;
@@ -60,12 +71,58 @@ public class Game {
 
     private void handlePlay(Command command) {
         if (!command.hasSecondWord()) {
-            System.out.println("Play what? You must specify a map name.");
+            System.out.println("Usage: play <name>");
             return;
         }
 
         mapName = command.getSecondWord().trim();
         PlayManager playManager = new PlayManager(mapName);
         playManager.start();
+    }
+
+    private void handleSave() {
+        if (PlayManager.activeInstance == null) {
+            System.out.println("You must be in a game to save!");
+            return;
+        }
+
+        var pm = PlayManager.activeInstance;
+        GameSave saveData = new GameSave();
+        saveData.setPlayer(pm.getPlayer());
+        saveData.setGateMap(pm.getGateMap());
+        saveData.setShopService(pm.getRestSpotService());
+        saveData.setDroppedItems(pm.getGateMap().getDroppedItemManager().getAllDroppedItemIds());
+        saveData.setUnclaimedLoots(pm.getGateMap().getWorldItemManager().getUnclaimedLootsIds());
+        saveData.setCurrentGateName(pm.getCurrentGate().getName());
+
+        SaveLoadService.save(saveData);
+    }
+
+    private void handleLoad() {
+        GameSave saveData = SaveLoadService.load();
+        if (saveData == null) return;
+
+        if (saveData.getGateMap() == null || saveData.getPlayer() == null) {
+            System.out.println("❌ Invalid or incomplete save data. Could not load game.");
+            return;
+        }
+
+        saveData.getGateMap().initTransientFields();
+
+        saveData.getPlayer().getInventory().restoreItems();
+
+        PlayManager pm = new PlayManager(saveData.getGateMap());
+
+        pm.setRestSpotService(new RestSpotService());
+        pm.setPlayer(saveData.getPlayer());
+        pm.setRestSpotService(saveData.getShopService());
+        pm.getGateMap().getDroppedItemManager().loadDroppedItemsFromIds(saveData.getDroppedItems());
+        pm.getGateMap().getWorldItemManager().loadUnclaimedLootsFromIds(
+                saveData.getUnclaimedLoots(),
+                saveData.getGateMap().getAllGates()
+        );
+        pm.setCurrentGate(saveData.getGateMap().getGate(saveData.getCurrentGateName()));
+
+        pm.start();
     }
 }

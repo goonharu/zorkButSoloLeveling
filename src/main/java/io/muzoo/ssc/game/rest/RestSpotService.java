@@ -24,7 +24,7 @@ public class RestSpotService {
         priceTable.put("Healing Potion", 10);
         priceTable.put("Map-V2", 20);
         priceTable.put("Map-V3", 50);
-        priceTable.put("???", 150);
+        priceTable.put("blank", 150);
         priceTable.put("Demon King's Long Sword", 5000);
     }
 
@@ -145,7 +145,7 @@ public class RestSpotService {
 
         if (item instanceof Weapon
                 || item.getName().toLowerCase().startsWith("map-v")
-                || item.getName().toLowerCase().startsWith("???")) {
+                || item.getName().toLowerCase().startsWith("blank")) {
             priceTable.remove(wantedName);
         }
 
@@ -168,12 +168,22 @@ public class RestSpotService {
                 return ItemFactory.createItem("mapv2");
             case "map-v3":
                 return ItemFactory.createItem("mapv3");
-            case "???":
-                return ItemFactory.createItem("???");
+            case "blank":
+                return ItemFactory.createItem("blank");
             case "demon king's long sword":
                 return ItemFactory.createItem("demonkingslongsword");
             default:
                 return null;
         }
     }
+
+    public Map<String, Integer> getPriceTable() {
+        return priceTable;
+    }
+
+    public void setPriceTable(Map<String, Integer> newTable) {
+        priceTable.clear();
+        priceTable.putAll(newTable);
+    }
+
 }
