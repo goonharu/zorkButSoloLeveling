@@ -7,6 +7,7 @@ import io.muzoo.ssc.game.map.Gate;
 import io.muzoo.ssc.game.map.GateMap;
 import io.muzoo.ssc.game.player.Player;
 import io.muzoo.ssc.game.world.DroppedItemManager;
+import io.muzoo.ssc.utils.AudioManager;
 import io.muzoo.ssc.utils.GameConstants;
 
 public class GoCommand extends GameCommand {
@@ -43,6 +44,8 @@ public class GoCommand extends GameCommand {
 
         // Move the player
         playManager.setCurrentGate(targetGate);
+
+        AudioManager.playGameBGMForGate(targetGate.getName());
 
         String gateName = targetGate.getName().toLowerCase();
         String fromName = currentGate.getName().toLowerCase();

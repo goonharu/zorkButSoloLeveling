@@ -15,6 +15,7 @@ public class GameSave {
     private Map<String, List<String>> droppedItems;
     private Map<String, List<String>> unclaimedLoots;
     private String currentGateName;
+    private int mapStage;
 
     public Player getPlayer() { return player; }
     public GateMap getGateMap() { return gateMap; }
@@ -29,4 +30,6 @@ public class GameSave {
     public void setDroppedItems(Map<String, List<String>> droppedItems) { this.droppedItems = droppedItems; }
     public void setUnclaimedLoots(Map<String, List<String>> unclaimedLoots) { this.unclaimedLoots = unclaimedLoots; }
     public void setCurrentGateName(String currentGateName) { this.currentGateName = currentGateName; }
+    public int getMapStage() { return mapStage; }
+    public void setMapStage(int mapStage) { this.mapStage = mapStage; }
 }

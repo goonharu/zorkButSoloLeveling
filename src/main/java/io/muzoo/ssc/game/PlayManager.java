@@ -7,7 +7,9 @@ import io.muzoo.ssc.game.map.Gate;
 import io.muzoo.ssc.game.map.GateMap;
 import io.muzoo.ssc.game.player.Player;
 import io.muzoo.ssc.game.rest.RestSpotService;
+import io.muzoo.ssc.utils.AudioManager;
 import io.muzoo.ssc.utils.GameConstants;
+
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
@@ -85,6 +87,8 @@ public class PlayManager {
     public void enterGate(Gate gate) {
         this.currentGate = gate;
 
+        AudioManager.stopCurrentBGM();
+        AudioManager.playGameBGMForGate(currentGate.getName());
         System.out.println("\n" + GameConstants.LIGHT_PURPLE + gate.getName() + GameConstants.RESET);
         System.out.println(gate.getDescription());
         System.out.println(gateMap.getVisibleExits(gate, player));
@@ -131,7 +135,7 @@ public class PlayManager {
     }
 
     public void unlockMapStage(int newStage) {
-        if (newStage >mapStage) {
+        if (newStage > mapStage) {
             mapStage = newStage;
             System.out.println(GameConstants.LIGHT_PURPLE +
                 "Your map shimmers... New locations are now revealed!" +
@@ -168,6 +172,8 @@ public class PlayManager {
     }
 
     public void handlePlayerDeath() {
+        AudioManager.playDeathSound();
+        AudioManager.stopCurrentBGM();
         Player player = getPlayer();
         player.restoreFullHp();
 
@@ -205,6 +211,14 @@ public class PlayManager {
 
     public void setRestSpotService(RestSpotService restSpotService) {
          this.restSpotService = (restSpotService != null) ? restSpotService : new RestSpotService();
+    }
+
+    public int getMapStage() {
+        return mapStage;
+    }
+
+    public void setMapStage(int mapStage) {
+        this.mapStage = mapStage;
     }
 
 }

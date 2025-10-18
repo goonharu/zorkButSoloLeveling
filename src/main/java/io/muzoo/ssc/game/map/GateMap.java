@@ -7,6 +7,8 @@ import io.muzoo.ssc.game.world.DroppedItemManager;
 import io.muzoo.ssc.game.world.GateLootTable;
 import io.muzoo.ssc.game.world.WorldItemManager;
 import io.muzoo.ssc.utils.GameConstants;
+import io.muzoo.ssc.utils.MusicPlayer;
+
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -18,6 +20,7 @@ public class GateMap {
     private transient GateLootTable lootTable;
     private transient AccessController accessController;
     private transient DroppedItemManager droppedItemManager;
+    private transient MusicPlayer bgm;
 
     // progression flags
     private boolean gate3Unlocked = false;
@@ -72,11 +75,11 @@ public class GateMap {
         gates.put("gate4", gate4);
         gates.put("redgate", redGate);
         gates.put("dungeon", dungeon);
-        gates.put("dungeonf1", dungeonF1);
-        gates.put("dungeonf2", dungeonF2);
-        gates.put("dungeonf3", dungeonF3);
-        gates.put("dungeonf4", dungeonF4);
-        gates.put("dungeonf5", dungeonF5);
+        gates.put("floor1", dungeonF1);
+        gates.put("floor2", dungeonF2);
+        gates.put("floor3", dungeonF3);
+        gates.put("floor4", dungeonF4);
+        gates.put("finalfloor", dungeonF5);
         gates.put("jeju", jeju);
         gates.put("secretchamber", secretChamber);
 
@@ -296,11 +299,11 @@ public class GateMap {
 
     public void resetDungeonBosses() {
         Gate[] dungeonFloors = {
-            getGate("dungeonf1"),
-            getGate("dungeonf2"),
-            getGate("dungeonf3"),
-            getGate("dungeonf4"),
-            getGate("dungeonf5")
+            getGate("floor1"),
+            getGate("floor2"),
+            getGate("floor3"),
+            getGate("floo4"),
+            getGate("finalfloor")
         };
         for (Gate floor : dungeonFloors) {
             if (floor != null && floor.getBoss() != null) {
@@ -318,6 +321,7 @@ public class GateMap {
     }
 
     public void initTransientFields() {
+        if (bgm == null) bgm = new MusicPlayer();
         this.worldItemManager = new WorldItemManager();
         this.lootTable = new GateLootTable();
         this.accessController = new AccessController(this);
@@ -334,11 +338,11 @@ public class GateMap {
         Gate gate4 = getGate("gate4");
         Gate redGate = getGate("redgate");
         Gate dungeon = getGate("dungeon");
-        Gate dungeonF1 = getGate("dungeonf1");
-        Gate dungeonF2 = getGate("dungeonf2");
-        Gate dungeonF3 = getGate("dungeonf3");
-        Gate dungeonF4 = getGate("dungeonf4");
-        Gate dungeonF5 = getGate("dungeonf5");
+        Gate dungeonF1 = getGate("floor1");
+        Gate dungeonF2 = getGate("floor2");
+        Gate dungeonF3 = getGate("floor3");
+        Gate dungeonF4 = getGate("floor4");
+        Gate dungeonF5 = getGate("finalfloor");
         Gate jeju = getGate("jeju");
         Gate secretChamber = getGate("secretchamber");
 
@@ -350,6 +354,7 @@ public class GateMap {
         if (psychoHunterSpawned) {
             spawnPsychoHunterInSeoul();
         }
+
     }
 
     private void linkWorld() {
@@ -410,5 +415,4 @@ public class GateMap {
         link(rest, "up", secretChamber, "down");
 
     }
-
 }

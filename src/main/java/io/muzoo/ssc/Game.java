@@ -94,6 +94,7 @@ public class Game {
         saveData.setDroppedItems(pm.getGateMap().getDroppedItemManager().getAllDroppedItemIds());
         saveData.setUnclaimedLoots(pm.getGateMap().getWorldItemManager().getUnclaimedLootsIds());
         saveData.setCurrentGateName(pm.getCurrentGate().getName());
+        saveData.setMapStage(pm.getMapStage());
 
         SaveLoadService.save(saveData);
     }
@@ -103,7 +104,7 @@ public class Game {
         if (saveData == null) return;
 
         if (saveData.getGateMap() == null || saveData.getPlayer() == null) {
-            System.out.println("❌ Invalid or incomplete save data. Could not load game.");
+            System.out.println("Invalid or incomplete save data. Could not load game.");
             return;
         }
 
@@ -122,6 +123,7 @@ public class Game {
                 saveData.getGateMap().getAllGates()
         );
         pm.setCurrentGate(saveData.getGateMap().getGate(saveData.getCurrentGateName()));
+        pm.setMapStage(saveData.getMapStage());
 
         pm.start();
     }

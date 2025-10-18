@@ -9,7 +9,9 @@ import io.muzoo.ssc.game.map.Gate;
 import io.muzoo.ssc.game.monster.GiantSerpent;
 import io.muzoo.ssc.game.monster.Monster;
 import io.muzoo.ssc.game.player.Player;
+import io.muzoo.ssc.utils.AudioManager;
 import io.muzoo.ssc.utils.GameConstants;
+import io.muzoo.ssc.utils.SoundPlayer;
 
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
@@ -78,6 +80,7 @@ public class AttackWithCommand extends GameCommand {
             System.out.println(GameConstants.YELLOW + "★ CRITICAL HIT! ★" + GameConstants.RESET);
         }
 
+        AudioManager.playAttackSound();
         boss.takeDamage(damageInt);
 
         System.out.printf("You attack with %s and dealt %s damage! (%.1fx elemental bonus)\n", weapon.getName(), damageInt, multiplier);
