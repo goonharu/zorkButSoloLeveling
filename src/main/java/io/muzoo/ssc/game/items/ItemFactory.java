@@ -70,7 +70,7 @@ public class ItemFactory {
             case "orbofavarice":
                 return new Wand(
                         "Orb of Avarice",
-                        "A curse orb radiating fiery greed.",
+                        "A curse orb radiating fiery greed. + 40 Magic Fire Damage",
                         40,
                         ElementType.FIRE,
                         ItemTier.SUPER_RARE
@@ -80,7 +80,7 @@ public class ItemFactory {
             case "barukasgrimoire":
                 return new Wand(
                         "Baruka's Grimoire",
-                         "A tome brimming with storm sigils.",
+                         "A tome brimming with storm sigils. + 40 Magic Electric Damage",
                         40,
                         ElementType.ELECTRIC,
                         ItemTier.SUPER_RARE
@@ -89,7 +89,7 @@ public class ItemFactory {
             case "dragonstrident":
                 return new Wand(
                     "Dragon's Trident",
-                    "A legendary wand pulsing with the power of frozen storms.",
+                    "A legendary wand pulsing with the power of frozen storms. + 40 Magic Water Damage",
                     40,
                     ElementType.WATER,
                     ItemTier.SUPER_RARE
@@ -98,7 +98,7 @@ public class ItemFactory {
             case "bluemonsoon":
                 return new Sword(
                     "Blue Monsoon",
-                    "A blade of pure skyfire—its edge sings against the dark.",
+                    "A blade of pure skyfire—its edge sings against the dark. + 100 Physical Light Damage",
                     100,
                     0,
                     ElementType.LIGHT,
@@ -109,7 +109,8 @@ public class ItemFactory {
             case "demonkingslongsword":
                 return new Sword(
                         "Demon King's Long Sword",
-                        "Forged in darkness, this blade radiates overwhelming power.",
+                        "Forged in darkness, this blade radiates overwhelming power. " +
+                                "+ 300 Physical and + 300 Magical Dark Damage with + 50% Critical Rate and + 100% Critical Damage",
                         300, 300,
                         ElementType.DARK,
                         ItemTier.LEGENDARY,
@@ -119,7 +120,8 @@ public class ItemFactory {
             case "kamishswrath":
                 return new Sword(
                         "Kamish's Wrath",
-                        "A blade forged from the bones of the first dragon, wreathed in eternal darkness.(90% Stun Chance)",
+                        "A blade forged from the bones of the first dragon, wreathed in eternal darkness." +
+                                "+ 450 Physical and + 450 Magical Dark Damage with + 70% Critical Rate and + 100% Critical Damage and 90% Stun Chance",
                         450, 450,
                         ElementType.DARK,
                         ItemTier.IMMORTAL,
@@ -165,7 +167,7 @@ public class ItemFactory {
             case "runestone":
                 return new GateKey(
                         "Monarch's Rune Stone",
-                        "A stone held by someone worthy of Monarch's Title.",
+                        "A stone held by someone worthy of Monarch's Title. Try Going North of the Capital City.",
                         ItemTier.LEGENDARY
                 );
 

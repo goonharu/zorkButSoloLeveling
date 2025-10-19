@@ -6,6 +6,7 @@ import io.muzoo.ssc.game.items.ItemFactory;
 import io.muzoo.ssc.game.monster.*;
 import io.muzoo.ssc.utils.GameConstants;
 
+import java.io.File;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
@@ -13,7 +14,7 @@ import java.lang.reflect.Type;
 
 public class SaveLoadService {
 
-    private static final String SAVE_PATH = "savegame.json";
+    private static final String SAVE_DIR = "saves";
 
     private static final Gson gson = new GsonBuilder()
             .registerTypeAdapter(Item.class, new JsonDeserializer<Item>() {
@@ -68,8 +69,17 @@ public class SaveLoadService {
             .setPrettyPrinting()
             .create();
 
-    public static void save(GameSave saveData) {
-        try (FileWriter writer = new FileWriter(SAVE_PATH)) {
+    public static void save(GameSave saveData, String name) {
+        if (name == null || name.isBlank()) {
+            System.out.println("Usage: save <name>");
+            return;
+        }
+
+        File dir = new File(SAVE_DIR);
+        if (!dir.exists()) dir.mkdirs();
+
+        File file = new File(dir, name + ".json");
+        try (FileWriter writer = new FileWriter(file)) {
             gson.toJson(saveData, writer);
             System.out.println(GameConstants.GREEN + "✅ Game saved successfully." + GameConstants.RESET);
         } catch (IOException e) {
@@ -77,10 +87,21 @@ public class SaveLoadService {
         }
     }
 
-    public static GameSave load() {
-        try (FileReader reader = new FileReader(SAVE_PATH)) {
-            GameSave saveData = gson.fromJson(reader, GameSave.class);
+    public static GameSave load(String name) {
+        if (name == null || name.isBlank()) {
+            System.out.println("Usage: load <name>");
+            return null;
+        }
 
+        File file = new File(SAVE_DIR, name + ".json");
+
+        if (!file.exists()) {
+            System.out.println("❌ No save file named '\" + name + \".json' found in /saves.");
+            return null;
+        }
+
+        try (FileReader reader = new FileReader(file)) {
+            GameSave saveData = gson.fromJson(reader, GameSave.class);
             System.out.println(GameConstants.GREEN + "✅ Game loaded successfully." + GameConstants.RESET);
             return saveData;
         } catch (IOException e) {

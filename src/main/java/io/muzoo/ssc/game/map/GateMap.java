@@ -155,7 +155,7 @@ public class GateMap {
             }
 
             if (accessController.checkAccessSilent(from, direction, player)) {
-                sb.append(direction).append(", ");
+                sb.append(direction).append(" ");
                 any = true;
             }
         }
@@ -180,8 +180,6 @@ public class GateMap {
 
         Monster existingBoss = seoulGate.getBoss();
         if (existingBoss != null && existingBoss.getName().equalsIgnoreCase("Psycho Hunter")) {
-            // Boss already exists, don't respawn
-            System.out.println("🧠 Debug: Psycho Hunter already in Seoul (preserved state)");
             return;
         }
 
@@ -192,8 +190,7 @@ public class GateMap {
         psychoHunterSpawned = true;
         System.out.println("A sinister presence emerges back in Seoul...");
 
-         // Debug line
-        System.out.println("🧠 Debug: Psycho Hunter boss set on gate = " + seoulGate.getName());
+
     }
 
     // After clearing Gate 2

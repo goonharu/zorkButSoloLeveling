@@ -27,6 +27,7 @@ public class PlayManager {
     private transient RestSpotService restSpotService;
     private final AscensionSequence ascensionSequence;
     public static PlayManager activeInstance;
+    private boolean tutorialShown = false;
 
     public PlayManager(String mapName) {
         this.mapName = mapName;
@@ -220,6 +221,15 @@ public class PlayManager {
     public void setMapStage(int mapStage) {
         this.mapStage = mapStage;
     }
+
+    public boolean isTutorialShown() {
+        return tutorialShown;
+    }
+
+    public void setTutorialShown(boolean tutorialShown) {
+        this.tutorialShown = tutorialShown;
+    }
+
 
 }
 

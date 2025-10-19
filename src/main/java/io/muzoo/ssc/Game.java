@@ -47,11 +47,11 @@ public class Game {
                 break;
 
             case SAVE:
-                handleSave();
+                handleSave(command);
                 break;
 
             case LOAD:
-                handleLoad();
+                handleLoad(command);
                 break;
 
             case HELP:
@@ -80,9 +80,20 @@ public class Game {
         playManager.start();
     }
 
-    private void handleSave() {
+    private void handleSave(Command command) {
         if (PlayManager.activeInstance == null) {
             System.out.println("You must be in a game to save!");
+            return;
+        }
+
+        if (!command.hasSecondWord()) {
+            System.out.println("Usage: save <name>");
+            return;
+        }
+
+        String saveName = command.getSecondWord().trim();
+        if (saveName.isEmpty()) {
+            System.out.println("⚠ Invalid save name. Usage: save <name>");
             return;
         }
 
@@ -96,11 +107,23 @@ public class Game {
         saveData.setCurrentGateName(pm.getCurrentGate().getName());
         saveData.setMapStage(pm.getMapStage());
 
-        SaveLoadService.save(saveData);
+        SaveLoadService.save(saveData, saveName);
     }
 
-    private void handleLoad() {
-        GameSave saveData = SaveLoadService.load();
+    private void handleLoad(Command command) {
+        if (!command.hasSecondWord()) {
+            System.out.println("Usage: load <name>");
+            return;
+        }
+
+        String saveName = command.hasSecondWord() ? command.getSecondWord().trim() : "save";
+
+         if (saveName.isEmpty()) {
+            System.out.println("⚠ Invalid load name. Usage: load <name>");
+            return;
+        }
+
+        GameSave saveData = SaveLoadService.load(saveName);
         if (saveData == null) return;
 
         if (saveData.getGateMap() == null || saveData.getPlayer() == null) {

@@ -7,10 +7,13 @@ import io.muzoo.ssc.game.map.Gate;
 import io.muzoo.ssc.game.map.GateMap;
 import io.muzoo.ssc.game.player.Player;
 import io.muzoo.ssc.game.world.DroppedItemManager;
+import io.muzoo.ssc.ui.PrintTutorial;
 import io.muzoo.ssc.utils.AudioManager;
 import io.muzoo.ssc.utils.GameConstants;
 
 public class GoCommand extends GameCommand {
+
+
 
     @Override
     public boolean execute(PlayManager playManager, InGameCommand command) {
@@ -90,6 +93,11 @@ public class GoCommand extends GameCommand {
             System.out.println(GameConstants.RED + "⚠ You sense a powerful presence nearby..." + GameConstants.RESET);
             System.out.println("Something dangerous lurks within this gate.");
             targetGate.setBossAnnounced(true);
+        }
+
+        if (gateName.equalsIgnoreCase("gate 1") && !targetGate.isBossDefeated() && !playManager.isTutorialShown()) {
+            PrintTutorial.showTutorial();
+            playManager.setTutorialShown(true);
         }
 
         if (targetGate.getName().equalsIgnoreCase("Secret Chamber")) {

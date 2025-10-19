@@ -1,13 +1,13 @@
 {
   "player": {
     "name": "Hunter",
-    "hp": 60,
-    "maxHp": 110,
+    "hp": 50,
+    "maxHp": 140,
     "atk": 15,
-    "magicDmg": 10,
+    "magicDmg": 15,
     "critRate": 0.0,
     "critDmg": 0.0,
-    "gold": 10010,
+    "gold": 30,
     "inDungeon": false,
     "inventory": {
       "items": [
@@ -40,9 +40,19 @@
           "tier": "RARE"
         },
         {
-          "healAmount": 50,
-          "name": "Healing Potion",
-          "description": "Restores 50 HP.",
+          "physicalDamage": 0,
+          "magicDamage": 25,
+          "elementType": "ELECTRIC",
+          "critRate": 0.0,
+          "critDamage": 0.0,
+          "stunChance": 0.0,
+          "name": "Lightning Wand",
+          "description": "A wand crackling with electric energy. +25 Magic Lightning Damage.",
+          "tier": "RARE"
+        },
+        {
+          "name": "Simple Key",
+          "description": "A small bronze key that unlocks certain sealed paths.",
           "tier": "UNCOMMON"
         }
       ]
@@ -268,17 +278,17 @@
         "isLocked": false,
         "boss": {
           "name": "Goblin Lord",
-          "hp": 250,
+          "hp": 0,
           "maxHp": 250,
           "atk": 20,
           "elementType": "ELECTRIC",
-          "hasRoared": false,
+          "hasRoared": true,
           "rewardHp": 30,
           "rewardAtk": 0,
           "rewardMagic": 5
         },
-        "bossDefeated": false,
-        "bossAnnounced": false
+        "bossDefeated": true,
+        "bossAnnounced": true
       },
       "gate1": {
         "name": "Gate 1",
@@ -344,17 +354,17 @@
       "isLocked": false,
       "boss": {
         "name": "Goblin Lord",
-        "hp": 250,
+        "hp": 0,
         "maxHp": 250,
         "atk": 20,
         "elementType": "ELECTRIC",
-        "hasRoared": false,
+        "hasRoared": true,
         "rewardHp": 30,
         "rewardAtk": 0,
         "rewardMagic": 5
       },
-      "bossDefeated": false,
-      "bossAnnounced": false
+      "bossDefeated": true,
+      "bossAnnounced": true
     },
     "gate3": {
       "name": "Gate 3",
@@ -571,20 +581,24 @@
       "Demon King\u0027s Long Sword": 5000
     }
   },
-  "droppedItems": {},
+  "droppedItems": {
+    "gate 2": [
+      "healingpotion"
+    ]
+  },
   "unclaimedLoots": {
     "gate4": [
       "orbofavarice",
       "50gold",
       "healingpotion"
     ],
-    "floor1": [
-      "500gold"
-    ],
     "gate3": [
       "venomfang",
       "10gold",
       "healingpotion"
+    ],
+    "floor1": [
+      "500gold"
     ],
     "floor2": [
       "dragonstrident",
@@ -609,14 +623,8 @@
     ],
     "dungeon": [
       "monarchsrunestone"
-    ],
-    "gate2": [
-      "lightningwand",
-      "simplekey",
-      "10gold",
-      "healingpotion"
     ]
   },
-  "currentGateName": "Gate 1",
+  "currentGateName": "Gate 2",
   "mapStage": 1
 }
