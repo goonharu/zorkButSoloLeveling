@@ -46,6 +46,6 @@ public class AudioManager {
     }
 
     public static void playDeathSound() {
-        SoundPlayer.playSound("src/main/resources/assets/effects/dead.wavv");
+        SoundPlayer.playSound("src/main/resources/assets/effects/dead.wav");
     }
 }
