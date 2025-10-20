@@ -21,8 +21,8 @@ public class AudioManager {
             case "jeju" -> path = "src/main/resources/assets/music/beru.wav";
             case "restspot" -> path = "src/main/resources/assets/music/restspot.wav";
             case "thedoor" -> path = "src/main/resources/assets/music/igris.wav";
-            case "dungeon", "dungeonf1", "dungeonf2", "dungeonf3", "dungeonf4" -> path = "src/main/resources/assets/music/dungeon.wav";
-            case "dungeonf5" -> path = "src/main/resources/assets/music/floor5.wav";
+            case "dungeon", "floor1", "floor2", "floor3", "floor4" -> path = "src/main/resources/assets/music/dungeon.wav";
+            case "finalfloor" -> path = "src/main/resources/assets/music/floor5.wav";
             default -> path = "src/main/resources/assets/music/default.wav";
         }
 
